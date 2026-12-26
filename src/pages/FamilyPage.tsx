@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { BellOff, CircleCheck, Clock, Siren } from "lucide-react";
 import { Disclaimer } from "@/components/common/Disclaimer";
 import { PageHeader } from "@/components/common/PageHeader";
+import { PersonIcon } from "@/components/common/PersonIcon";
 import { DemoController } from "@/components/family/DemoController";
 import { DistanceDisplay } from "@/components/family/DistanceDisplay";
-import { SearchActions, type BuzzerRequest } from "@/components/family/SearchActions";
+import { SearchActions } from "@/components/family/SearchActions";
 import { SearchMap } from "@/components/family/SearchMap";
 import { Button } from "@/components/ui/button";
 import { useDemoStep } from "@/hooks/useDemoStep";
@@ -13,6 +14,8 @@ import { useSearchState } from "@/hooks/useSearchState";
 import { BUZZER_RESPONSE_TIMEOUT_MS, NEAR_THRESHOLD_M } from "@/lib/constants";
 import { a11y, copy } from "@/lib/copy";
 import { DEMO_STEPS } from "@/lib/demoLocations";
+
+type BuzzerRequest = "none" | "waiting" | "timeout";
 
 export function FamilyPage() {
   const { state, send, isPeerOnline } = useSearchState("family");
@@ -61,51 +64,61 @@ export function FamilyPage() {
             </Button>
           )}
         </PageHeader>
-        {isWatching && (
-          <p className="absolute bottom-8 left-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-oln-16B-100 tabular-nums shadow-1 md:bottom-3">
-            <Clock className="size-5" aria-hidden="true" />
-            <span className="sr-only">{a11y.family.updatedAt}</span>
-            {formatTime(state.seniorLocation.updatedAt)}
-          </p>
-        )}
       </section>
       <main className="relative -mt-4 flex shrink-0 flex-col gap-4 rounded-t-24 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 shadow-3 md:mt-0 md:w-[400px] md:overflow-y-auto md:rounded-none md:p-6">
-        <div className="flex flex-col gap-4 md:flex-1 md:justify-center">
+        {/* 状態が変わっても地図とボタンが動かないよう、どの状態でも同じ高さの2段にする */}
+        <div className="grid grid-rows-[4.5rem_5rem] gap-4 md:my-auto">
+          {status === "idle" && (
+            <h1 className="flex items-center gap-4">
+              <PersonIcon person="senior" size="sm" />
+              <span className="flex items-center gap-2 text-std-28B-150 tabular-nums">
+                <Clock className="size-7 text-solid-gray-600" aria-hidden="true" />
+                <span className="sr-only">{a11y.family.updatedAt}</span>
+                {formatTime(state.seniorLocation.updatedAt)}
+              </span>
+            </h1>
+          )}
           {status === "sos" && (
             <h1
               role="alert"
-              className="flex items-center justify-center gap-3 rounded-12 border-[6px] border-sos-900 py-3 text-std-26B-150 text-sos-900"
+              className="flex items-center justify-center gap-3 rounded-12 border-[6px] border-sos-900 text-std-26B-150 text-sos-900"
             >
               <Siren className="size-9 animate-pulse" aria-hidden="true" />
               {copy.family.sos}
             </h1>
           )}
-          {status === "searching" && <DistanceDisplay stepIndex={demo.step} isNear={isNear} />}
-          {status === "found" && (
+          {status === "searching" && (
+            <DistanceDisplay
+              stepIndex={demo.step}
+              isNear={isNear}
+              hasNoResponse={!isBuzzing && buzzerRequest === "timeout"}
+            />
+          )}
+          {status === "found" ? (
             <h1
               role="status"
-              className="flex min-h-20 items-center justify-center gap-3 rounded-12 bg-success-50 text-std-26B-150"
+              className="row-span-2 flex items-center justify-center gap-3 rounded-12 bg-success-50 text-std-32B-150"
             >
-              <CircleCheck className="size-10 fill-success-800 text-success-50" aria-hidden="true" />
+              <CircleCheck className="size-12 fill-success-800 text-success-50" aria-hidden="true" />
               {copy.found}
             </h1>
+          ) : (
+            <SearchActions
+              state={state}
+              isNear={isNear}
+              isWaiting={buzzerRequest === "waiting"}
+              onStartSearch={() => {
+                demo.reset();
+                send({ type: "search_started" });
+              }}
+              onStartBuzzer={() => {
+                setBuzzerRequest("waiting");
+                send({ type: "buzzer_start" });
+              }}
+              onStopBuzzer={() => send({ type: "buzzer_stop" })}
+              onFound={() => send({ type: "person_found" })}
+            />
           )}
-
-          <SearchActions
-            state={state}
-            isNear={isNear}
-            buzzerRequest={buzzerRequest}
-            onStartSearch={() => {
-              demo.reset();
-              send({ type: "search_started" });
-            }}
-            onStartBuzzer={() => {
-              setBuzzerRequest("waiting");
-              send({ type: "buzzer_start" });
-            }}
-            onStopBuzzer={() => send({ type: "buzzer_stop" })}
-            onFound={() => send({ type: "person_found" })}
-          />
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
