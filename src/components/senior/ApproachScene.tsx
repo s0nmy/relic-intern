@@ -28,7 +28,7 @@ export function ApproachScene({ distance, isOnline }: Props) {
       <span className="absolute left-0 transition-[top] duration-1000" style={{ top }}>
         <PersonIcon
           person="family"
-          className={cn("size-[--person]", !isOnline && "border-solid-gray-420 text-solid-gray-420")}
+          className={cn("size-[--person]", !isOnline && "border-key-900/30 bg-white text-key-900/30")}
         />
       </span>
       <span
@@ -40,7 +40,7 @@ export function ApproachScene({ distance, isOnline }: Props) {
             key={i}
             className={cn(
               "size-7 shrink-0 rotate-180",
-              isOnline ? "animate-flow text-solid-gray-800" : "text-solid-gray-300",
+              isOnline ? "animate-flow text-key-900" : "text-key-900/30",
             )}
             style={{ animationDelay: `${i * 0.4}s` }}
           />

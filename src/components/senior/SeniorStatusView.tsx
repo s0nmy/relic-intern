@@ -74,7 +74,7 @@ function BuzzerRipple() {
       {[0, 0.5, 1].map((delay) => (
         <span
           key={delay}
-          className="absolute inset-0 animate-ripple rounded-full border-[12px] border-key-500"
+          className="absolute inset-0 animate-ripple rounded-full border-[12px] border-key-900/40"
           style={{ animationDelay: `${delay}s` }}
         />
       ))}

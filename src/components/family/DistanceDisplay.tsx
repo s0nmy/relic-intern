@@ -23,7 +23,7 @@ export function DistanceDisplay({ stepIndex, isNear, hasNoResponse }: Props) {
         </p>
       ) : (
         <div aria-hidden="true" className="relative h-12 flex-1">
-          <span className="absolute inset-x-6 top-1/2 h-2 -translate-y-1/2 rounded-full bg-solid-gray-200" />
+          <span className="absolute inset-x-6 top-1/2 h-2 -translate-y-1/2 rounded-full bg-key-900/15" />
           <PersonIcon
             person="senior"
             size="sm"

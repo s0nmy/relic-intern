@@ -11,15 +11,15 @@ const SIZES = {
 
 type Props = { person: Role; size?: keyof typeof SIZES; className?: string };
 
-/** 本人はお守り、家族は人の形。白地に線でそろえ、どの画面でも同じ見た目にする */
+/** 本人はお守り、家族は黄色い人の形。どの画面でも同じ見た目にする */
 export function PersonIcon({ person, size = "lg", className }: Props) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center rounded-full bg-white transition-colors",
+        "grid shrink-0 place-items-center rounded-full transition-colors",
         SIZES[size],
-        person === "senior" ? "border-key-900" : "border-solid-gray-800 text-solid-gray-800",
+        person === "senior" ? "border-key-900 bg-white" : "border-family-400 bg-family-300 text-key-1200",
         className,
       )}
     >

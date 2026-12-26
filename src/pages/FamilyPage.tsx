@@ -79,7 +79,7 @@ export function FamilyPage() {
             <h1 className="flex items-center gap-4">
               <PersonIcon person="senior" size="sm" />
               <span className="flex items-center gap-2 text-std-28B-150 tabular-nums">
-                <Clock className="size-7 text-solid-gray-600" aria-hidden="true" />
+                <Clock className="size-7 text-key-900" aria-hidden="true" />
                 <span className="sr-only">{a11y.family.updatedAt}</span>
                 {formatTime(state.seniorLocation.updatedAt)}
               </span>

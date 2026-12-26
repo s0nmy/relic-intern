@@ -27,8 +27,8 @@ export function PageHeader({ isOnline, onlineLabel, children, className }: Props
       <span
         role="status"
         className={cn(
-          "grid size-12 place-items-center rounded-full",
-          isOnline ? "bg-key-50 text-key-900" : "bg-solid-gray-50 text-solid-gray-700",
+          "grid size-12 place-items-center rounded-full border border-key-900/15 bg-white",
+          isOnline ? "text-key-900" : "text-key-900/60",
         )}
       >
         <ConnectionIcon className={cn("size-6", !isOnline && "animate-spin")} aria-hidden="true" />

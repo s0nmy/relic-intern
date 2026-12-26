@@ -39,7 +39,7 @@ export function SearchActions(props: Props) {
         <div className="relative">
           <span
             aria-hidden="true"
-            className="absolute -inset-1.5 animate-pulse rounded-16 bg-key-300"
+            className="absolute -inset-1.5 animate-pulse rounded-16 bg-key-900/25"
           />
           <ActionButton
             variant="outline"
@@ -54,7 +54,7 @@ export function SearchActions(props: Props) {
           icon={isWaiting ? LoaderCircle : BellRing}
           isLoading={isWaiting}
           label={copy.family.buzzerStart}
-          className={cn(isNear && "ring-[6px] ring-key-200")}
+          className={cn(isNear && "ring-[6px] ring-key-900/20")}
           onClick={props.onStartBuzzer}
         />
       )}

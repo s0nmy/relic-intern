@@ -50,7 +50,7 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
     () => createIcon("senior", status === "sos" ? "text-sos-900" : "text-key-900", hasRipple),
     [status, hasRipple],
   );
-  const familyIcon = useMemo(() => createIcon("family", "text-solid-gray-800", false), []);
+  const familyIcon = useMemo(() => createIcon("family", "text-family-300", false), []);
 
   return (
     <div className="absolute inset-0 isolate">
