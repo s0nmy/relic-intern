@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252; /* #F8FAFC */
+    --foreground: 30 41 59; /* #1E293B */
+    --card: 255 255 255;
+    --muted: 241 245 249;
+    --muted-foreground: 71 85 105;
+    --border: 226 232 240;
+    --ring: 15 118 110;
+    --primary: 15 118 110; /* #0F766E */
+    --primary-foreground: 255 255 255;
+    --sos: 220 38 38; /* #DC2626 */
+    --approach: 245 158 11; /* #F59E0B */
+    --success: 22 163 74; /* #16A34A */
+    --family: 37 99 235; /* #2563EB */
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 日本語が文節の途中で折り返されるのを抑える（対応ブラウザのみ） */
+  h1,
+  h2,
+  p,
+  button {
+    word-break: auto-phrase;
+    text-wrap: pretty;
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes glow {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.5;
+  }
+}
+
+@layer utilities {
+  .animate-ripple {
+    animation: ripple 1.5s ease-out infinite backwards;
+  }
+  .animate-breathe {
+    animation: breathe 3s ease-in-out infinite;
+  }
+  .animate-glow {
+    animation: glow 3.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet の divIcon 用マーカー */
+.map-marker {
+  position: relative;
+  color: rgb(var(--marker));
+}
+.map-marker__body {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #fff;
+  background: currentColor;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.35);
+}
+.map-marker__body svg {
+  color: #fff;
+}
+.map-marker__label {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.3);
+  color: rgb(var(--foreground));
+  font: 700 12px/1.5 inherit;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.map-marker--senior .map-marker__body {
+  left: -18px;
+  top: -18px;
+  border-radius: 50%;
+}
+.map-marker--senior .map-marker__label {
+  top: 22px;
+}
+/* 家族は座標を先端で指すピン型にし、至近距離でも本人のマーカーと重ならないようにする */
+.map-marker--family .map-marker__body {
+  left: -18px;
+  top: -43px;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(45deg);
+}
+.map-marker--family .map-marker__body svg {
+  transform: rotate(-45deg);
+}
+.map-marker--family .map-marker__label {
+  bottom: 48px;
+}
+.map-marker__ripple {
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  width: 88px;
+  height: 88px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  animation: ripple 1.5s ease-out infinite backwards;
+}
+.map-marker__ripple + .map-marker__ripple {
+  animation-delay: 0.75s;
+}
+.leaflet-container {
+  font-family: inherit;
+  background: #e8eeec;
+}

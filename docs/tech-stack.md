@@ -34,8 +34,9 @@ Boltの標準テンプレート（Vite + React + TypeScript）にそのまま乗
 // src/lib/channel/types.ts
 export interface FamilyChannel {
   connect(): Promise<void>;
-  send(event: ChannelEvent): void;            // EventMetaは内部で付ける
+  send(event: ChannelEvent): ChannelMessage;  // EventMetaは内部で付け、送ったメッセージを返す
   subscribe(handler: (msg: ChannelMessage) => void): () => void;
+  subscribePeer(handler: (isOnline: boolean) => void): () => void; // 相手の接続状態（D23）
   disconnect(): void;
 }
 ```
@@ -54,7 +55,7 @@ export interface FamilyChannel {
    - `supabase.channel("family-demo", { config: { broadcast: { self: false }, presence: { key: role } } })`
    - `send` → `channel.send({ type: "broadcast", event: msg.type, payload: msg })`
    - `subscribe` → `channel.on("broadcast", { event: "*" }, ({ payload }) => handler(payload))`
-   - 接続状態はPresenceの `sync` イベントで、相手の役割がいるかどうかで判定する（`ping` は送らない）
+   - 接続状態はPresenceの `sync` イベントで、相手の役割がいるかどうかを判定し、`subscribePeer` に渡す（`ping` は送らない）
 5. 2台の端末で、[demo.md](./demo.md) の台本を通しで確認する
 
 ## 環境変数

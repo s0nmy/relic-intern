@@ -29,6 +29,7 @@ relic-intern/
 │   │   │   ├── badge.tsx
 │   │   │   └── alert.tsx
 │   │   ├── common/               # 両方の画面で使う部品
+│   │   │   ├── OmamoriMark.tsx       # お守りのマーク
 │   │   │   ├── ConnectionBadge.tsx   # 接続状態の表示
 │   │   │   ├── BackLink.tsx          # 「← 戻る」
 │   │   │   └── Disclaimer.tsx        # 免責表示
@@ -45,19 +46,24 @@ relic-intern/
 │   │       └── DemoController.tsx      # 「近づく」「リセット」と「デモ用」バッジ
 │   │
 │   ├── hooks/
-│   │   ├── useFamilyChannel.ts   # チャンネルの接続、送受信、重複の除外、接続状態、state_requestとstate_sync
+│   │   ├── useFamilyChannel.ts   # チャンネルの接続、送受信、重複の除外、state_requestとstate_sync
 │   │   ├── useSearchState.ts     # searchReducer と useFamilyChannel をつなぐ。送信時に自分の状態にも反映する
 │   │   ├── useBuzzer.ts          # Web Audioの断続音、unlock、start、stop、60秒の自動停止
 │   │   ├── useWakeLock.ts
+│   │   ├── useNotificationSound.ts # 家族側のSOS通知音
+│   │   ├── useDemoStep.ts        # 移動シミュレーションの進み具合（sessionStorageに保存）
+│   │   ├── useLatest.ts          # 最新の値をrefで参照する
 │   │   └── useAutoReset.ts       # found から5秒で idle に戻す
 │   │
 │   ├── lib/
 │   │   ├── channel/
 │   │   │   ├── types.ts          # FamilyChannel インターフェース
+│   │   │   ├── createMessage.ts  # EventMeta（id, sentAt, sender）を付ける
 │   │   │   ├── broadcastChannel.ts   # フェーズ1
 │   │   │   ├── supabaseChannel.ts    # フェーズ2（フェーズ1では未実装のスタブ）
 │   │   │   └── index.ts          # createFamilyChannel(role)。VITE_CHANNEL で切り替える
-│   │   ├── supabase.ts           # フェーズ2で使うクライアント
+│   │   ├── supabase.ts           # フェーズ2で追加するクライアント
+│   │   ├── audio.ts              # AudioContextの有効化
 │   │   ├── searchReducer.ts      # (SharedState, ChannelMessage) => SharedState の純粋関数
 │   │   ├── demoLocations.ts      # 高齢者の位置とDEMO_STEPS
 │   │   ├── constants.ts          # SENIOR_NAME="ハナコ"、NEAR_THRESHOLD_M=30、タイマーの秒数など
@@ -65,7 +71,7 @@ relic-intern/
 │   │   └── utils.ts              # cn() などのユーティリティ
 │   │
 │   └── types/
-│       ├── search.ts             # Role, SearchStatus, Location, SharedState, FamilyLocalState
+│       ├── search.ts             # Role, SearchStatus, Location, SharedState
 │       └── events.ts             # ChannelEvent, ChannelMessage, EventMeta
 │
 ├── .env.example
