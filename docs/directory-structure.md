@@ -39,7 +39,6 @@ relic-intern/
 │   │   │   └── SeniorStatusView.tsx    # 状態ごとの表示
 │   │   └── family/
 │   │       ├── SearchMap.tsx           # 地図、マーカー、誤差円、flyTo
-│   │       ├── SosBanner.tsx
 │   │       ├── DistanceDisplay.tsx     # 「約200m」と近距離の強調
 │   │       ├── SearchActions.tsx       # 捜索開始、ブザー、発見のボタン
 │   │       └── DemoController.tsx      # 「近づく」「リセット」と「デモ用」バッジ
