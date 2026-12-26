@@ -1,6 +1,7 @@
 import { PhoneOff } from "lucide-react";
+import { Distance } from "@/components/common/Distance";
 import { PersonIcon } from "@/components/common/PersonIcon";
-import { a11y, copy } from "@/lib/copy";
+import { copy } from "@/lib/copy";
 import { DEMO_STEPS } from "@/lib/demoLocations";
 import { cn } from "@/lib/utils";
 
@@ -12,16 +13,8 @@ export function DistanceDisplay({ stepIndex, isNear, hasNoResponse }: Props) {
 
   return (
     <div className="flex items-center gap-5">
-      <h1
-        aria-live="polite"
-        className={cn("shrink-0 font-bold leading-none", isNear && "text-key-900")}
-      >
-        <span className="sr-only">{a11y.family.distance}</span>
-        <span className="text-std-20B-150">約</span>
-        <span className="mx-1 text-[4rem] tabular-nums leading-none tracking-tight">
-          {DEMO_STEPS[stepIndex].distance}
-        </span>
-        <span className="text-std-28B-150">m</span>
+      <h1 aria-live="polite">
+        <Distance meters={DEMO_STEPS[stepIndex].distance} className={cn(isNear && "text-key-900")} />
       </h1>
       {hasNoResponse ? (
         <p role="alert" className="flex flex-1 items-center justify-end gap-2 whitespace-nowrap text-std-20B-150 text-sos-900 max-[359px]:gap-1 max-[359px]:text-std-18B-160">

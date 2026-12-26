@@ -23,7 +23,7 @@ export function FamilyPage() {
   const demo = useDemoStep();
   const [buzzerRequest, setBuzzerRequest] = useState<BuzzerRequest>("none");
 
-  const { status, isAcknowledged, isBuzzing } = state;
+  const { status, isAcknowledged, isBuzzing, familyDistance } = state;
   const step = DEMO_STEPS[demo.step];
   const isNear = status === "searching" && step.distance <= NEAR_THRESHOLD_M;
 
@@ -31,6 +31,13 @@ export function FamilyPage() {
   useEffect(() => {
     if (status === "sos" && !isAcknowledged) send({ type: "sos_received" });
   }, [status, isAcknowledged, send]);
+
+  // 本人が「本当に来ているか」を確かめられるよう、移動するたびに距離を伝える
+  useEffect(() => {
+    if (status === "searching" && familyDistance !== step.distance) {
+      send({ type: "family_moved", payload: { distance: step.distance } });
+    }
+  }, [status, familyDistance, step.distance, send]);
 
   useEffect(() => {
     if (status === "sos") notify();

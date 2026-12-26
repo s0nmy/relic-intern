@@ -12,6 +12,7 @@ export type ChannelEvent =
   | { type: "sos_received" }
   | { type: "sos_cancelled" }
   | { type: "search_started" }
+  | { type: "family_moved"; payload: { distance: number } }
   | { type: "buzzer_start" }
   | { type: "buzzer_started" }
   | { type: "buzzer_stop" }

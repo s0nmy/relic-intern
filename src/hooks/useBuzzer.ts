@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { resumeAudio } from "@/lib/audio";
+import { playNotes, resumeAudio } from "@/lib/audio";
 import { BUZZER_DURATION_S } from "@/lib/constants";
 import { vibrate } from "@/lib/utils";
 import { useLatest } from "./useLatest";
@@ -7,6 +7,8 @@ import { useLatest } from "./useLatest";
 const FREQUENCY_HZ = 2_000;
 const BEEP_S = 0.3;
 const CYCLE_S = 0.5;
+/** ブザーや警報と間違えないよう、低めの柔らかい音にする */
+const CHIME_HZ = [523, 659, 784];
 
 /** 高齢者側のブザー。断続音を鳴らし、一定時間で自動的に止まる */
 export function useBuzzer(onAutoStop: () => void) {
@@ -64,6 +66,13 @@ export function useBuzzer(onAutoStop: () => void) {
     return true;
   }, [stop, onAutoStopRef]);
 
+  /** 家族が近づいたことを知らせる、やさしい音と短い振動。ブザーが鳴っている間は出さない */
+  const chime = useCallback(() => {
+    if (oscillatorRef.current) return;
+    vibrate(200);
+    if (contextRef.current?.state === "running") playNotes(contextRef.current, CHIME_HZ, 0.3);
+  }, []);
+
   useEffect(
     () => () => {
       stop();
@@ -73,5 +82,5 @@ export function useBuzzer(onAutoStop: () => void) {
     [stop],
   );
 
-  return { unlock, start, stop };
+  return { unlock, start, stop, chime };
 }

@@ -19,6 +19,8 @@ export type SharedState = {
   isAcknowledged: boolean;
   /** 高齢者の端末が実際に鳴動中か（buzzer_started で true になる） */
   isBuzzing: boolean;
+  /** 捜索中の家族との推定距離（m）。まだ届いていなければ null */
+  familyDistance: number | null;
   /** 同期のときに新しい方を選ぶための時刻 */
   updatedAt: string;
 };

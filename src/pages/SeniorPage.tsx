@@ -13,8 +13,20 @@ export function SeniorPage() {
   /** 音を有効にする前に届いたブザーの要求。有効になった時点で鳴らす */
   const hasPendingBuzzer = useRef(false);
 
+  const lastDistance = useRef<number | null>(null);
+
   const { state, stateRef, send, isPeerOnline } = useSearchState("senior", (message) => {
     switch (message.type) {
+      case "search_started":
+        lastDistance.current = null;
+        buzzer.chime();
+        break;
+      case "family_moved": {
+        const { distance } = message.payload;
+        if (lastDistance.current !== null && distance < lastDistance.current) buzzer.chime();
+        lastDistance.current = distance;
+        break;
+      }
       case "buzzer_start":
         void startBuzzer();
         break;
@@ -60,6 +72,7 @@ export function SeniorPage() {
         {isUnlocked ? (
           <SeniorStatusView
             state={state}
+            isOnline={isPeerOnline}
             onSos={() => send({ type: "sos_sent", payload: { seniorLocation: getSeniorLocation() } })}
             onCancel={() => send({ type: "sos_cancelled" })}
             onStopBuzzer={() => {

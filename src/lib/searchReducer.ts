@@ -13,6 +13,7 @@ export function createInitialState(updatedAt = new Date(0).toISOString()): Share
     seniorLocation: getSeniorLocation(),
     isAcknowledged: false,
     isBuzzing: false,
+    familyDistance: null,
     updatedAt,
   };
 }
@@ -27,6 +28,7 @@ export function searchReducer(state: SharedState, message: ChannelMessage | Loca
         seniorLocation: message.payload.seniorLocation,
         isAcknowledged: false,
         isBuzzing: false,
+        familyDistance: null,
         updatedAt: message.sentAt,
       };
     case "sos_received":
@@ -37,7 +39,10 @@ export function searchReducer(state: SharedState, message: ChannelMessage | Loca
       return { ...state, status: "idle", isAcknowledged: false, updatedAt: message.sentAt };
     case "search_started":
       if (state.status === "searching") return state;
-      return { ...state, status: "searching", isBuzzing: false, updatedAt: message.sentAt };
+      return { ...state, status: "searching", isBuzzing: false, familyDistance: null, updatedAt: message.sentAt };
+    case "family_moved":
+      if (state.status !== "searching") return state;
+      return { ...state, familyDistance: message.payload.distance, updatedAt: message.sentAt };
     case "buzzer_started":
       if (state.status !== "searching") return state;
       return { ...state, isBuzzing: true, updatedAt: message.sentAt };

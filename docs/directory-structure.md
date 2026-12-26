@@ -29,12 +29,14 @@ relic-intern/
 │   │   │   ├── OmamoriMark.tsx       # お守りのマーク
 │   │   │   ├── PageHeader.tsx        # 「戻る」と接続状態
 │   │   │   ├── ActionButton.tsx      # 「アイコン＋一言」の操作ボタン
+│   │   │   ├── Distance.tsx          # 「約200m」
 │   │   │   ├── PersonIcon.tsx        # 本人（お守り）と家族のアイコン
 │   │   │   └── Disclaimer.tsx        # 免責表示
 │   │   ├── senior/
 │   │   │   ├── AudioUnlockOverlay.tsx  # 「はじめる」オーバーレイ（音声の有効化とWake Lock）
 │   │   │   ├── SOSButton.tsx
 │   │   │   ├── StatusPanel.tsx         # 状態を示す色付きのパネル
+│   │   │   ├── ApproachScene.tsx       # 家族が近づいてくる絵
 │   │   │   ├── ReunionScene.tsx        # 本人と家族の間で起きていることを表す絵
 │   │   │   └── SeniorStatusView.tsx    # 状態ごとの表示
 │   │   └── family/

@@ -1,12 +1,12 @@
-import { Check, ChevronUp, Footprints, Heart } from "lucide-react";
+import { Check, ChevronUp, Heart } from "lucide-react";
 import { PersonIcon } from "@/components/common/PersonIcon";
 import { cn } from "@/lib/utils";
 
-type Props = { stage: "sending" | "delivered" | "searching" | "found" };
+type Props = { stage: "sending" | "delivered" | "found" };
 
 /**
  * 本人（お守り）と家族の間で起きていることを、文字を使わずに表す絵。
- * 手前（下）が本人で、SOSは上へ届き、家族は上から近づいてくる
+ * 手前（下）が本人で、SOSは上の家族へ届く
  */
 export function ReunionScene({ stage }: Props) {
   if (stage === "found") {
@@ -18,8 +18,6 @@ export function ReunionScene({ stage }: Props) {
       </div>
     );
   }
-
-  const isComing = stage === "searching";
 
   return (
     <div aria-hidden="true" className="flex flex-col items-center gap-3">
@@ -36,25 +34,17 @@ export function ReunionScene({ stage }: Props) {
       </span>
 
       <span className="flex flex-col items-center">
-        {[0, 1, 2].map((i) =>
-          isComing ? (
-            <Footprints
-              key={i}
-              className="size-8 rotate-180 animate-flow text-solid-gray-800"
-              style={{ animationDelay: `${i * 0.4}s` }}
-            />
-          ) : (
-            <ChevronUp
-              key={i}
-              strokeWidth={4}
-              className={cn("-my-0.5 size-8 text-sos-900", stage === "sending" && "animate-flow")}
-              style={{ animationDelay: `${(2 - i) * 0.4}s` }}
-            />
-          ),
-        )}
+        {[0, 1, 2].map((i) => (
+          <ChevronUp
+            key={i}
+            strokeWidth={4}
+            className={cn("-my-0.5 size-8 text-sos-900", stage === "sending" && "animate-flow")}
+            style={{ animationDelay: `${(2 - i) * 0.4}s` }}
+          />
+        ))}
       </span>
 
-      <PersonIcon person="senior" className={cn(!isComing && "border-sos-900")} />
+      <PersonIcon person="senior" className="border-sos-900" />
     </div>
   );
 }

@@ -19,6 +19,8 @@ export const copy = {
     delivered: "届きました",
     cancel: "取り消す",
     searching: "向かっています",
+    near: "すぐ近くです",
+    reconnecting: "つなぎ直し中",
   },
   family: {
     sos: `${senior} SOS`,
@@ -35,13 +37,14 @@ export const copy = {
 export const a11y = {
   back: "戻る",
   connecting: "接続を確認中",
+  distance: "推定距離",
   senior: {
     connected: "ご家族とつながっています",
     unlock: "音が鳴るようにします",
     sending: "助けを求めています。ご家族に知らせています",
     delivered: "助けを求めています。ご家族に",
-    searching: "ご家族が迎えに",
-    buzzing: "音でご家族に場所を知らせています",
+    searching: "ご家族が迎えに来ています",
+    buzzing: "ご家族がブザーを鳴らしました。音で場所を知らせています",
     found: "ご家族と",
   },
   family: {
@@ -49,7 +52,6 @@ export const a11y = {
     map: "地図",
     updatedAt: "最終更新",
     enableSound: "通知音をオンにする",
-    distance: "推定距離",
     buzzing: "ブザーが鳴っています",
     buzzerWaiting: "ブザーを呼び出しています",
     tileError: "地図の画像を読み込めません",

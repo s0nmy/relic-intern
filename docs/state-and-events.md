@@ -23,6 +23,7 @@ export type SharedState = {
   seniorLocation: Location;
   isAcknowledged: boolean; // 家族側がSOSを受信済みか
   isBuzzing: boolean;      // 高齢者の端末が鳴動中か（buzzer_startedで true）
+  familyDistance: number | null; // 捜索中の家族との推定距離（m）。未受信なら null
   updatedAt: string;       // 同期のときに新しい方を選ぶための時刻
 };
 
@@ -70,6 +71,7 @@ stateDiagram-v2
 | `sos_received` | 家族 | – | `isAcknowledged=true` |
 | `sos_cancelled` | 高齢者 | – | `sos` のときだけ `idle` に戻す |
 | `search_started` | 家族 | – | `status=searching` |
+| `family_moved` | 家族 | `{ distance }` | `searching` のときだけ `familyDistance` を更新する。前より近づいたら、本人の端末でやさしい音と振動を出す |
 | `buzzer_start` | 家族 | – | 高齢者側でブザーを鳴らし、`buzzer_started` を返す |
 | `buzzer_started` | 高齢者 | – | `isBuzzing=true` |
 | `buzzer_stop` | 双方 | – | ブザーを止め、`isBuzzing=false`。60秒の自動停止のときも高齢者側から送る |
@@ -94,6 +96,7 @@ export type ChannelEvent =
   | { type: "sos_received" }
   | { type: "sos_cancelled" }
   | { type: "search_started" }
+  | { type: "family_moved"; payload: { distance: number } }
   | { type: "buzzer_start" }
   | { type: "buzzer_started" }
   | { type: "buzzer_stop" }
