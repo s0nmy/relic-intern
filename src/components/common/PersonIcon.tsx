@@ -4,8 +4,9 @@ import { cn } from "@/lib/utils";
 import type { Role } from "@/types/search";
 
 const SIZES = {
-  sm: "size-11 border-[3px]",
-  lg: "size-[104px] border-4",
+  sm: "size-12 border-[3px]",
+  md: "size-20 border-4",
+  lg: "size-[min(136px,16vh,calc(28vh-80px))] border-[6px]",
 };
 
 type Props = { person: Role; size?: keyof typeof SIZES; className?: string };
@@ -18,7 +19,7 @@ export function PersonIcon({ person, size = "lg", className }: Props) {
       className={cn(
         "grid shrink-0 place-items-center rounded-full transition-colors",
         SIZES[size],
-        person === "senior" ? "border-primary bg-card" : "border-family bg-family text-white",
+        person === "senior" ? "border-key-900 bg-white" : "border-family-900 bg-family-900 text-white",
         className,
       )}
     >

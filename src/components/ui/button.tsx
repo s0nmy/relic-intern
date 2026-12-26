@@ -3,20 +3,27 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+/**
+ * デジタル庁デザインシステムのボタンに合わせた見た目。
+ * 塗りのボタンの透明な二重線は、ハイコントラストモードで輪郭として表示される
+ */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-[background-color,transform] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+  "focus-ring inline-flex touch-manipulation items-center justify-center gap-2 underline-offset-4 transition-colors hover:underline active:underline disabled:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        sos: "bg-sos text-white hover:bg-sos/90",
-        approach: "bg-approach text-foreground hover:bg-approach/90",
-        outline: "border-2 bg-card text-foreground hover:bg-muted",
-        floating: "bg-card text-muted-foreground shadow hover:bg-muted",
+        default:
+          "border-4 border-double border-transparent bg-key-900 text-white hover:bg-key-1000 active:bg-key-1200",
+        sos: "border-4 border-double border-white bg-sos-900 text-white hover:bg-sos-1000 active:bg-sos-1200",
+        approach:
+          "border-4 border-double border-transparent bg-approach-800 text-white hover:bg-approach-900 active:bg-approach-1100",
+        outline:
+          "border-2 border-current bg-white text-key-900 hover:bg-key-50 hover:text-key-1000 active:bg-key-100 active:text-key-1200",
+        icon: "border border-solid-gray-420 bg-white text-solid-gray-800 hover:bg-solid-gray-50 active:bg-solid-gray-100 disabled:border-solid-gray-200 disabled:text-solid-gray-300",
       },
       size: {
-        icon: "size-11 rounded-full [&_svg]:size-6",
-        lg: "min-h-20 px-3 text-[26px] [&_svg]:size-8",
+        icon: "size-12 rounded-full [&_svg]:size-6",
+        lg: "min-h-20 whitespace-nowrap rounded-12 px-3 text-std-26B-150 max-[359px]:text-std-22B-150 [&_svg]:size-8 max-[359px]:[&_svg]:size-6",
       },
     },
     defaultVariants: { variant: "default", size: "lg" },

@@ -24,8 +24,7 @@ relic-intern/
 │   │
 │   ├── components/
 │   │   ├── ui/                   # shadcn/ui（手動で配置）
-│   │   │   ├── button.tsx
-│   │   │   └── card.tsx
+│   │   │   └── button.tsx
 │   │   ├── common/               # 両方の画面で使う部品
 │   │   │   ├── OmamoriMark.tsx       # お守りのマーク
 │   │   │   ├── PageHeader.tsx        # 「戻る」と接続状態
@@ -35,6 +34,7 @@ relic-intern/
 │   │   ├── senior/
 │   │   │   ├── AudioUnlockOverlay.tsx  # 「はじめる」オーバーレイ（音声の有効化とWake Lock）
 │   │   │   ├── SOSButton.tsx
+│   │   │   ├── StatusPanel.tsx         # 状態を示す色付きのパネル
 │   │   │   ├── ReunionScene.tsx        # 本人と家族の間で起きていることを表す絵
 │   │   │   └── SeniorStatusView.tsx    # 状態ごとの表示
 │   │   └── family/

@@ -18,7 +18,7 @@ export function PageHeader({ isOnline, onlineLabel, children, className }: Props
   const ConnectionIcon = isOnline ? Link2 : LoaderCircle;
   return (
     <header className={cn("flex items-center gap-2", className)}>
-      <Button asChild variant="floating" size="icon" className="mr-auto">
+      <Button asChild variant="icon" size="icon" className="mr-auto">
         <Link to="/" aria-label={a11y.back}>
           <ChevronLeft aria-hidden="true" />
         </Link>
@@ -27,8 +27,8 @@ export function PageHeader({ isOnline, onlineLabel, children, className }: Props
       <span
         role="status"
         className={cn(
-          "grid size-11 place-items-center rounded-full bg-card shadow",
-          isOnline ? "text-primary" : "text-muted-foreground",
+          "grid size-12 place-items-center rounded-full",
+          isOnline ? "bg-success-50 text-success-900" : "bg-solid-gray-50 text-solid-gray-700",
         )}
       >
         <ConnectionIcon className={cn("size-6", !isOnline && "animate-spin")} aria-hidden="true" />

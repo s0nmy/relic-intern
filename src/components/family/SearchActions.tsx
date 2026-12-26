@@ -39,7 +39,7 @@ export function SearchActions(props: Props) {
         {state.isBuzzing && <span className="sr-only">{a11y.family.buzzing}</span>}
         {isWaiting && <span className="sr-only">{a11y.family.buzzerWaiting}</span>}
         {!state.isBuzzing && buzzerRequest === "timeout" && (
-          <p className="mb-2 text-center font-bold text-sos">{copy.family.buzzerTimeout}</p>
+          <p className="mb-3 text-center text-std-18B-160 text-sos-900">{copy.family.buzzerTimeout}</p>
         )}
       </div>
       {/* 近距離では、ブザーのボタンを広げて強調する */}
@@ -48,13 +48,13 @@ export function SearchActions(props: Props) {
           <div className="relative">
             <span
               aria-hidden="true"
-              className="absolute inset-0 animate-pulse rounded-xl shadow-[0_0_0_6px_rgb(var(--approach)/0.6)]"
+              className="absolute -inset-1.5 animate-pulse rounded-16 bg-approach-400"
             />
             <ActionButton
               variant="outline"
               icon={VolumeX}
               label={copy.buzzerStop}
-              className="relative border-approach"
+              className="relative text-approach-900 hover:bg-approach-50 hover:text-approach-1000 active:bg-approach-100"
               onClick={props.onStopBuzzer}
             />
           </div>
@@ -64,7 +64,7 @@ export function SearchActions(props: Props) {
             icon={isWaiting ? LoaderCircle : BellRing}
             isLoading={isWaiting}
             label={copy.family.buzzerStart}
-            className={cn(isNear && "shadow-[0_0_0_6px_rgb(var(--approach)/0.25)]")}
+            className={cn(isNear && "ring-[6px] ring-approach-200")}
             onClick={props.onStartBuzzer}
           />
         )}

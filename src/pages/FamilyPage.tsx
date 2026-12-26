@@ -56,51 +56,59 @@ export function FamilyPage() {
         >
           {isWatching && !isSoundEnabled && (
             // タップ自体が音を有効にする（useNotificationSound が画面全体のタップを見ている）
-            <Button variant="floating" size="icon" aria-label={a11y.family.enableSound}>
+            <Button variant="icon" size="icon" aria-label={a11y.family.enableSound}>
               <BellOff aria-hidden="true" />
             </Button>
           )}
         </PageHeader>
         {isWatching && (
-          <p className="absolute bottom-7 left-3 flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-sm font-bold tabular-nums shadow">
-            <Clock className="size-4" aria-hidden="true" />
+          <p className="absolute bottom-8 left-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-oln-16B-100 tabular-nums shadow-1 md:bottom-3">
+            <Clock className="size-5" aria-hidden="true" />
             <span className="sr-only">{a11y.family.updatedAt}</span>
             {formatTime(state.seniorLocation.updatedAt)}
           </p>
         )}
       </section>
-      <main className="relative flex shrink-0 flex-col gap-4 bg-background px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-4 shadow-[0_-4px_20px_rgb(15_23_42/0.12)] md:w-[340px] md:justify-center md:overflow-y-auto md:p-5">
-        {status === "sos" && (
-          <h1 role="alert" className="flex items-center justify-center gap-3 text-2xl font-black text-sos">
-            <Siren className="size-10 animate-pulse" aria-hidden="true" />
-            {copy.family.sos}
-          </h1>
-        )}
-        {status === "searching" && <DistanceDisplay stepIndex={demo.step} isNear={isNear} />}
-        {status === "found" && (
-          <h1 role="status" className="flex items-center justify-center gap-3 py-5 text-2xl font-bold">
-            <CircleCheck className="size-12 text-success" aria-hidden="true" />
-            {copy.found}
-          </h1>
-        )}
+      <main className="relative -mt-4 flex shrink-0 flex-col gap-4 rounded-t-24 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 shadow-3 md:mt-0 md:w-[400px] md:overflow-y-auto md:rounded-none md:p-6">
+        <div className="flex flex-col gap-4 md:flex-1 md:justify-center">
+          {status === "sos" && (
+            <h1
+              role="alert"
+              className="flex items-center justify-center gap-3 rounded-12 border-[6px] border-sos-900 py-3 text-std-26B-150 text-sos-900"
+            >
+              <Siren className="size-9 animate-pulse" aria-hidden="true" />
+              {copy.family.sos}
+            </h1>
+          )}
+          {status === "searching" && <DistanceDisplay stepIndex={demo.step} isNear={isNear} />}
+          {status === "found" && (
+            <h1
+              role="status"
+              className="flex min-h-20 items-center justify-center gap-3 rounded-12 bg-success-50 text-std-26B-150"
+            >
+              <CircleCheck className="size-10 fill-success-800 text-success-50" aria-hidden="true" />
+              {copy.found}
+            </h1>
+          )}
 
-        <SearchActions
-          state={state}
-          isNear={isNear}
-          buzzerRequest={buzzerRequest}
-          onStartSearch={() => {
-            demo.reset();
-            send({ type: "search_started" });
-          }}
-          onStartBuzzer={() => {
-            setBuzzerRequest("waiting");
-            send({ type: "buzzer_start" });
-          }}
-          onStopBuzzer={() => send({ type: "buzzer_stop" })}
-          onFound={() => send({ type: "person_found" })}
-        />
+          <SearchActions
+            state={state}
+            isNear={isNear}
+            buzzerRequest={buzzerRequest}
+            onStartSearch={() => {
+              demo.reset();
+              send({ type: "search_started" });
+            }}
+            onStartBuzzer={() => {
+              setBuzzerRequest("waiting");
+              send({ type: "buzzer_start" });
+            }}
+            onStopBuzzer={() => send({ type: "buzzer_stop" })}
+            onFound={() => send({ type: "person_found" })}
+          />
+        </div>
 
-        <footer className="flex items-center justify-between gap-2">
+        <footer className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
           <DemoController
             canApproach={status === "searching" && !demo.isLast}
             onApproach={demo.advance}

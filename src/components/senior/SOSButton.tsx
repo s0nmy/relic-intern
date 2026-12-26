@@ -2,15 +2,15 @@ import { copy } from "@/lib/copy";
 
 export function SOSButton({ onPress }: { onPress: () => void }) {
   return (
-    <div className="relative size-[min(300px,76vw)]">
+    <div className="relative size-[min(304px,76vw,52vh)]">
       {/* 押す対象が動かないよう、ボタンではなく周りの光だけを脈打たせる */}
-      <span className="absolute -inset-4 animate-breathe rounded-full bg-sos/15" aria-hidden="true" />
+      <span className="absolute -inset-5 animate-breathe rounded-full bg-sos-100" aria-hidden="true" />
       <button
         type="button"
         onClick={onPress}
-        className="relative grid size-full place-items-center rounded-full bg-sos text-[88px] font-black leading-none text-white shadow-[0_18px_36px_-8px_rgb(var(--sos)/0.5)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-foreground active:bg-[#b91c1c]"
+        className="focus-ring relative grid size-full touch-manipulation place-items-center rounded-full bg-sos-900 text-white shadow-3 transition-colors after:absolute after:inset-2.5 after:rounded-full after:border-4 after:border-white hover:bg-sos-1000 active:bg-sos-1200"
       >
-        {copy.senior.sos}
+        <span className="text-[5.25rem] font-bold leading-none tracking-wide">{copy.senior.sos}</span>
       </button>
     </div>
   );

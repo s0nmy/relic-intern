@@ -1,27 +1,27 @@
-const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+import dads from "@digital-go-jp/tailwind-theme-plugin";
 
-/** @type {import('tailwindcss').Config} */
+const palette = dads.config.theme.extend.colors;
+
+/**
+ * デジタル庁デザインシステム（DADS）のトークンを土台にする。
+ * 色は用途の名前で使い、パレットとの対応はここだけで決める
+ * @type {import('tailwindcss').Config}
+ */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: token("background"),
-        foreground: token("foreground"),
-        card: { DEFAULT: token("card"), foreground: token("foreground") },
-        muted: { DEFAULT: token("muted"), foreground: token("muted-foreground") },
-        border: token("border"),
-        ring: token("ring"),
-        primary: { DEFAULT: token("primary"), foreground: token("primary-foreground") },
-        sos: token("sos"),
-        approach: token("approach"),
-        success: token("success"),
-        family: token("family"),
+        key: palette.cyan,
+        sos: palette.red,
+        approach: palette.orange,
+        success: palette.green,
+        family: palette.blue,
       },
       fontFamily: {
-        sans: ['"Hiragino Sans"', '"Noto Sans JP"', "system-ui", "sans-serif"],
+        sans: ['"Noto Sans JP Variable"', '"Noto Sans JP"', "sans-serif"],
       },
     },
   },
-  plugins: [],
+  plugins: [dads],
 };

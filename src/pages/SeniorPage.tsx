@@ -54,10 +54,10 @@ export function SeniorPage() {
   }, [isUnlocked, state.isBuzzing, send]);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
-      <PageHeader isOnline={isPeerOnline} onlineLabel={a11y.senior.connected} className="-mx-2" />
-      {isUnlocked ? (
-        <main className="flex flex-1 flex-col items-center text-center">
+    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col gap-4 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+      <PageHeader isOnline={isPeerOnline} onlineLabel={a11y.senior.connected} />
+      <main className="flex flex-1 flex-col gap-4">
+        {isUnlocked ? (
           <SeniorStatusView
             state={state}
             onSos={() => send({ type: "sos_sent", payload: { seniorLocation: getSeniorLocation() } })}
@@ -67,10 +67,10 @@ export function SeniorPage() {
               send({ type: "buzzer_stop" });
             }}
           />
-        </main>
-      ) : (
-        <AudioUnlockOverlay onUnlock={unlock} />
-      )}
+        ) : (
+          <AudioUnlockOverlay onUnlock={unlock} />
+        )}
+      </main>
     </div>
   );
 }

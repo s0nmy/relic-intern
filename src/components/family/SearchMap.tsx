@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { divIcon, type LatLngTuple } from "leaflet";
 import { CloudOff } from "lucide-react";
-import { Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
+import { AttributionControl, Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { a11y } from "@/lib/copy";
 import type { DemoStep } from "@/lib/demoLocations";
 import type { Location, SearchStatus } from "@/types/search";
@@ -10,14 +10,14 @@ const IDLE_ZOOM = 16;
 const MOVE_MS = 1_000;
 
 const COLORS: Record<SearchStatus, string> = {
-  idle: "--primary",
-  sos: "--sos",
-  searching: "--primary",
-  found: "--success",
+  idle: "text-key-900",
+  sos: "text-sos-900",
+  searching: "text-key-900",
+  found: "text-success-800",
 };
 
 const glyph = (paths: string) =>
-  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 /** 本人はお守り、家族は人の形で見分ける */
 const GLYPHS = {
   senior: glyph(
@@ -31,7 +31,7 @@ function createIcon(role: "senior" | "family", color: string, hasRipple: boolean
   return divIcon({
     className: "",
     iconSize: [0, 0],
-    html: `<div class="map-marker map-marker--${role}" style="--marker: var(${color})">${hasRipple ? RIPPLES : ""}<span class="map-marker__body">${GLYPHS[role]}</span></div>`,
+    html: `<div class="map-marker map-marker--${role} ${color}">${hasRipple ? RIPPLES : ""}<span class="map-marker__body">${GLYPHS[role]}</span></div>`,
   });
 }
 
@@ -54,14 +54,16 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
 
   const hasRipple = status === "sos" || isNear;
   const seniorIcon = useMemo(
-    () => createIcon("senior", isNear ? "--approach" : COLORS[status], hasRipple),
+    () => createIcon("senior", isNear ? "text-approach-800" : COLORS[status], hasRipple),
     [status, isNear, hasRipple],
   );
-  const familyIcon = useMemo(() => createIcon("family", "--family", false), []);
+  const familyIcon = useMemo(() => createIcon("family", "text-family-900", false), []);
 
   return (
     <div className="absolute inset-0 isolate">
-      <MapContainer center={senior} zoom={IDLE_ZOOM} zoomControl={false} className="h-full w-full">
+      <MapContainer center={senior} zoom={IDLE_ZOOM} zoomControl={false} attributionControl={false} className="h-full w-full">
+        {/* 地図データの出典は必ず表示する。Leaflet自体のロゴは省く */}
+        <AttributionControl prefix={false} />
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -76,7 +78,7 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
           <Circle
             center={senior}
             radius={step.accuracy}
-            pathOptions={{ color: "#0F766E", weight: 2, fillOpacity: 0.15 }}
+            pathOptions={{ className: "fill-key-500 stroke-key-900", weight: 2, fillOpacity: 0.2 }}
           />
         )}
         <Marker position={senior} icon={seniorIcon} interactive={false} keyboard={false} />
@@ -90,7 +92,7 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
         )}
       </MapContainer>
       {hasTileError && (
-        <span className="absolute bottom-7 right-3 z-[1000] grid size-11 place-items-center rounded-full bg-card shadow">
+        <span className="absolute bottom-12 right-3 z-[1000] grid size-12 place-items-center rounded-full bg-white shadow-1">
           <CloudOff className="size-5" aria-hidden="true" />
           <span className="sr-only">{a11y.family.tileError}</span>
         </span>
