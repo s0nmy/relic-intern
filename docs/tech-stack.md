@@ -11,7 +11,9 @@ Boltの標準テンプレート（Vite + React + TypeScript）にそのまま乗
 | TypeScript | 5系 | 型定義 | strict |
 | react-router-dom | 6系 | ルーティング | **HashRouter**（D21） |
 | Tailwind CSS | **3系** | スタイリング | v4はshadcn/uiの手順が変わるため避ける |
-| shadcn/ui | – | UIコンポーネント | **CLIは使わず**、Button・Card・Badge・Alertのソースを `src/components/ui/` に直接置く。依存は `class-variance-authority`、`clsx`、`tailwind-merge`、`@radix-ui/react-slot` |
+| shadcn/ui | – | UIコンポーネント | **CLIは使わず**、Buttonのソースを `src/components/ui/` に直接置く。依存は `class-variance-authority`、`clsx`、`tailwind-merge`、`@radix-ui/react-slot` |
+| @digital-go-jp/tailwind-theme-plugin | 2系 | デザイントークン | デジタル庁デザインシステム（MIT）。Tailwind v3に対応 |
+| @fontsource-variable/noto-sans-jp | – | フォント | 同梱するので外部への通信は不要。必要な文字の分だけ読み込まれる |
 | Leaflet / react-leaflet | **1.9 / 4系** | 地図 | react-leaflet v5はReact 19が必要なので使わない |
 | OpenStreetMap | – | 地図タイル | 帰属表示（attribution）を必ず出す |
 | Web Audio API | – | ブザー音 | OscillatorNodeで音を作るので、音声ファイルは不要 |
@@ -34,8 +36,9 @@ Boltの標準テンプレート（Vite + React + TypeScript）にそのまま乗
 // src/lib/channel/types.ts
 export interface FamilyChannel {
   connect(): Promise<void>;
-  send(event: ChannelEvent): void;            // EventMetaは内部で付ける
+  send(event: ChannelEvent): ChannelMessage;  // EventMetaは内部で付け、送ったメッセージを返す
   subscribe(handler: (msg: ChannelMessage) => void): () => void;
+  subscribePeer(handler: (isOnline: boolean) => void): () => void; // 相手の接続状態（D23）
   disconnect(): void;
 }
 ```
@@ -54,7 +57,7 @@ export interface FamilyChannel {
    - `supabase.channel("family-demo", { config: { broadcast: { self: false }, presence: { key: role } } })`
    - `send` → `channel.send({ type: "broadcast", event: msg.type, payload: msg })`
    - `subscribe` → `channel.on("broadcast", { event: "*" }, ({ payload }) => handler(payload))`
-   - 接続状態はPresenceの `sync` イベントで、相手の役割がいるかどうかで判定する（`ping` は送らない）
+   - 接続状態はPresenceの `sync` イベントで、相手の役割がいるかどうかを判定し、`subscribePeer` に渡す（`ping` は送らない）
 5. 2台の端末で、[demo.md](./demo.md) の台本を通しで確認する
 
 ## 環境変数
