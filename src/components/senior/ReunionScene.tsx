@@ -26,7 +26,7 @@ export function ReunionScene({ stage }: Props) {
       <span className="relative">
         <PersonIcon
           person="family"
-          className={cn(stage === "sending" && "border-solid-gray-420 bg-white text-solid-gray-420")}
+          className={cn(stage === "sending" && "border-solid-gray-420 text-solid-gray-420")}
         />
         {stage === "delivered" && (
           <span className="absolute -right-2 -top-2 grid size-14 place-items-center rounded-full border-4 border-sos-50 bg-success-800 text-white">
