@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { BellOff, CircleCheck, Clock, Siren } from "lucide-react";
 import { Disclaimer } from "@/components/common/Disclaimer";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PersonIcon } from "@/components/common/PersonIcon";
 import { DemoController } from "@/components/family/DemoController";
 import { DistanceDisplay } from "@/components/family/DistanceDisplay";
 import { SearchActions } from "@/components/family/SearchActions";
@@ -76,8 +75,7 @@ export function FamilyPage() {
         {/* 状態が変わっても地図とボタンが動かないよう、どの状態でも同じ高さの2段にする */}
         <div className="grid grid-rows-[4.5rem_5rem] gap-4 md:my-auto">
           {status === "idle" && (
-            <h1 className="flex items-center gap-4">
-              <PersonIcon person="senior" size="sm" />
+            <h1 className="flex items-center">
               <span className="flex items-center gap-2 text-std-28B-150 tabular-nums">
                 <Clock className="size-7 text-key-900" aria-hidden="true" />
                 <span className="sr-only">{a11y.family.updatedAt}</span>
@@ -88,7 +86,7 @@ export function FamilyPage() {
           {status === "sos" && (
             <h1
               role="alert"
-              className="flex items-center justify-center gap-3 rounded-12 border-[6px] border-sos-900 text-std-26B-150 text-sos-900"
+              className="flex items-center gap-3 text-std-28B-150 text-sos-900"
             >
               <Siren className="size-9 animate-pulse" aria-hidden="true" />
               {copy.family.sos}
@@ -96,23 +94,21 @@ export function FamilyPage() {
           )}
           {status === "searching" && (
             <DistanceDisplay
-              stepIndex={demo.step}
-              isNear={isNear}
+              meters={step.distance}
               hasNoResponse={!isBuzzing && buzzerRequest === "timeout"}
             />
           )}
           {status === "found" ? (
             <h1
               role="status"
-              className="row-span-2 flex items-center justify-center gap-3 rounded-12 bg-key-50 text-std-32B-150"
+              className="row-span-2 flex items-center justify-center gap-3 text-std-32B-150"
             >
-              <CircleCheck className="size-12 fill-key-900 text-key-50" aria-hidden="true" />
+              <CircleCheck className="size-12 fill-key-900 text-white" aria-hidden="true" />
               {copy.found}
             </h1>
           ) : (
             <SearchActions
               state={state}
-              isNear={isNear}
               isWaiting={buzzerRequest === "waiting"}
               onStartSearch={() => {
                 demo.reset();

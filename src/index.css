@@ -64,16 +64,17 @@
   }
 }
 
-/* 地図。タイルを淡いキーカラー調にして、マーカーを目立たせる */
+/* 地図。タイルを淡いキーカラー調に薄めて、マーカーを目立たせる */
 .leaflet-container {
   font-family: inherit;
-  @apply bg-key-50;
+  @apply bg-white;
 }
 .leaflet-container .leaflet-control-attribution a {
   @apply text-key-1200 underline;
 }
 .leaflet-tile-pane {
   filter: grayscale(1) sepia(0.38) hue-rotate(140deg) saturate(0.95) contrast(0.75) brightness(1.12);
+  opacity: 0.55;
 }
 
 /* 家族側のパネルが地図の下端に重なる分だけ、出典の表示を持ち上げる */
@@ -124,7 +125,4 @@
   border: 4px solid currentColor;
   border-radius: 50%;
   animation: ripple 1.5s ease-out infinite backwards;
-}
-.map-marker__ripple + .map-marker__ripple {
-  animation-delay: 0.75s;
 }

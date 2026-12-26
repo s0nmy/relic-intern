@@ -28,7 +28,7 @@ export function ApproachScene({ distance, isOnline }: Props) {
       <span className="absolute left-0 transition-[top] duration-1000" style={{ top }}>
         <PersonIcon
           person="family"
-          className={cn("size-[--person]", !isOnline && "border-key-900/30 bg-white text-key-900/30")}
+          className={cn("size-[--person]", !isOnline && "bg-white text-key-900/30")}
         />
       </span>
       <span

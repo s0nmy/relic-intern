@@ -12,7 +12,6 @@ export function AudioUnlockOverlay({ onUnlock }: { onUnlock: () => Promise<boole
   return (
     <>
       <StatusPanel
-        tone="key"
         picture={<OmamoriMark className="size-[min(224px,32vh)]" />}
         spoken={a11y.senior.unlock}
       />

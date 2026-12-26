@@ -7,6 +7,7 @@ import { useSearchState } from "@/hooks/useSearchState";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { a11y } from "@/lib/copy";
 import { getSeniorLocation } from "@/lib/demoLocations";
+import { cn } from "@/lib/utils";
 
 export function SeniorPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -66,24 +67,31 @@ export function SeniorPage() {
   }, [isUnlocked, state.isBuzzing, send]);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col gap-4 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-      <PageHeader isOnline={isPeerOnline} onlineLabel={a11y.senior.connected} />
-      <main className="flex flex-1 flex-col gap-4">
-        {isUnlocked ? (
-          <SeniorStatusView
-            state={state}
-            isOnline={isPeerOnline}
-            onSos={() => send({ type: "sos_sent", payload: { seniorLocation: getSeniorLocation() } })}
-            onCancel={() => send({ type: "sos_cancelled" })}
-            onStopBuzzer={() => {
-              buzzer.stop();
-              send({ type: "buzzer_stop" });
-            }}
-          />
-        ) : (
-          <AudioUnlockOverlay onUnlock={unlock} />
-        )}
-      </main>
+    <div
+      className={cn(
+        "transition-colors duration-500",
+        isUnlocked && state.status === "sos" ? "bg-sos-50" : "bg-key-50",
+      )}
+    >
+      <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col gap-4 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <PageHeader isOnline={isPeerOnline} onlineLabel={a11y.senior.connected} />
+        <main className="flex flex-1 flex-col gap-4">
+          {isUnlocked ? (
+            <SeniorStatusView
+              state={state}
+              isOnline={isPeerOnline}
+              onSos={() => send({ type: "sos_sent", payload: { seniorLocation: getSeniorLocation() } })}
+              onCancel={() => send({ type: "sos_cancelled" })}
+              onStopBuzzer={() => {
+                buzzer.stop();
+                send({ type: "buzzer_stop" });
+              }}
+            />
+          ) : (
+            <AudioUnlockOverlay onUnlock={unlock} />
+          )}
+        </main>
+      </div>
     </div>
   );
 }

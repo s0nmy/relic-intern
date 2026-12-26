@@ -5,19 +5,18 @@ import { cn } from "@/lib/utils";
 
 /**
  * デジタル庁デザインシステムのボタンに合わせた見た目。
- * 塗りのボタンの透明な二重線は、ハイコントラストモードで輪郭として表示される
+ * 枠線は見せない。透明な線は、ハイコントラストモードでだけ輪郭として表示される
  */
 const buttonVariants = cva(
-  "focus-ring inline-flex touch-manipulation items-center justify-center gap-2 underline-offset-4 transition-colors hover:underline active:underline disabled:pointer-events-none [&_svg]:shrink-0",
+  "focus-ring inline-flex touch-manipulation items-center justify-center gap-2 border-2 border-transparent underline-offset-4 transition-colors hover:underline active:underline disabled:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "border-4 border-double border-transparent bg-key-900 text-white hover:bg-key-1000 active:bg-key-1200",
-        sos: "border-4 border-double border-white bg-sos-900 text-white hover:bg-sos-1000 active:bg-sos-1200",
-        outline:
-          "border-2 border-current bg-white text-key-900 hover:bg-key-50 hover:text-key-1000 active:bg-key-100 active:text-key-1200",
-        icon: "border border-key-700 bg-white text-key-1200 hover:bg-key-50 active:bg-key-100 disabled:border-key-900/20 disabled:text-key-900/30",
+        default: "bg-key-900 text-white hover:bg-key-1000 active:bg-key-1200",
+        sos: "bg-sos-900 text-white hover:bg-sos-1000 active:bg-sos-1200",
+        /** 主なボタンより目立たせたくない操作 */
+        soft: "bg-key-50 text-key-900 hover:bg-key-100 active:bg-key-200",
+        icon: "bg-white text-key-1000 hover:bg-key-50 active:bg-key-100 disabled:text-key-900/30",
       },
       size: {
         icon: "size-12 rounded-full [&_svg]:size-6",

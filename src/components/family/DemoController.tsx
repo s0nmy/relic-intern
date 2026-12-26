@@ -8,10 +8,10 @@ type Props = {
   onReset: () => void;
 };
 
-/** 本来の機能ではないことが分かるよう、破線で囲んで「デモ」と示す */
+/** 本来の機能ではないことが分かるよう、「デモ」と示す */
 export function DemoController({ canApproach, onApproach, onReset }: Props) {
   return (
-    <div className="flex items-center gap-2 rounded-full border-2 border-dashed border-key-700 p-1 pl-4">
+    <div className="flex items-center gap-1">
       <span className="whitespace-nowrap text-dns-14B-130 text-key-1100">{copy.demo.badge}</span>
       <Button
         variant="icon"

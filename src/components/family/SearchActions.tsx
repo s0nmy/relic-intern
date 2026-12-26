@@ -1,12 +1,10 @@
 import { BellRing, Check, LoaderCircle, Search, VolumeX } from "lucide-react";
 import { ActionButton } from "@/components/common/ActionButton";
 import { a11y, copy } from "@/lib/copy";
-import { cn } from "@/lib/utils";
 import type { SharedState } from "@/types/search";
 
 type Props = {
   state: SharedState;
-  isNear: boolean;
   /** ブザーを要求して、本人の端末の応答を待っているか */
   isWaiting: boolean;
   onStartSearch: () => void;
@@ -16,7 +14,7 @@ type Props = {
 };
 
 export function SearchActions(props: Props) {
-  const { state, isNear, isWaiting } = props;
+  const { state, isWaiting } = props;
 
   if (state.status !== "searching") {
     return (
@@ -36,29 +34,16 @@ export function SearchActions(props: Props) {
         {isWaiting && a11y.family.buzzerWaiting}
       </span>
       {state.isBuzzing ? (
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute -inset-1.5 animate-pulse rounded-16 bg-key-900/25"
-          />
-          <ActionButton
-            variant="outline"
-            icon={VolumeX}
-            label={copy.buzzerStop}
-            className="relative"
-            onClick={props.onStopBuzzer}
-          />
-        </div>
+        <ActionButton icon={VolumeX} label={copy.buzzerStop} onClick={props.onStopBuzzer} />
       ) : (
         <ActionButton
           icon={isWaiting ? LoaderCircle : BellRing}
           isLoading={isWaiting}
           label={copy.family.buzzerStart}
-          className={cn(isNear && "ring-[6px] ring-key-900/20")}
           onClick={props.onStartBuzzer}
         />
       )}
-      <ActionButton variant="outline" icon={Check} label={copy.family.markFound} onClick={props.onFound} />
+      <ActionButton variant="soft" icon={Check} label={copy.family.markFound} onClick={props.onFound} />
     </div>
   );
 }

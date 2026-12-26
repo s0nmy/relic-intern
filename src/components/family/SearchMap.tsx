@@ -18,13 +18,13 @@ const GLYPHS = {
   ),
   family: glyph('<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>'),
 };
-const RIPPLES = '<span class="map-marker__ripple"></span>'.repeat(2);
+const RIPPLE = '<span class="map-marker__ripple"></span>';
 
 function createIcon(role: "senior" | "family", color: string, hasRipple: boolean) {
   return divIcon({
     className: "",
     iconSize: [0, 0],
-    html: `<div class="map-marker map-marker--${role} ${color}">${hasRipple ? RIPPLES : ""}<span class="map-marker__body">${GLYPHS[role]}</span></div>`,
+    html: `<div class="map-marker map-marker--${role} ${color}">${hasRipple ? RIPPLE : ""}<span class="map-marker__body">${GLYPHS[role]}</span></div>`,
   });
 }
 
@@ -71,7 +71,7 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
           <Circle
             center={senior}
             radius={step.accuracy}
-            pathOptions={{ className: "fill-key-500 stroke-key-900", weight: 2, fillOpacity: 0.2 }}
+            pathOptions={{ className: "fill-key-900", stroke: false, fillOpacity: 0.12 }}
           />
         )}
         <Marker position={senior} icon={seniorIcon} interactive={false} keyboard={false} />

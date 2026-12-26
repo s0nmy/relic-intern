@@ -1,42 +1,23 @@
 import { PhoneOff } from "lucide-react";
 import { Distance } from "@/components/common/Distance";
-import { PersonIcon } from "@/components/common/PersonIcon";
 import { copy } from "@/lib/copy";
-import { DEMO_STEPS } from "@/lib/demoLocations";
-import { cn } from "@/lib/utils";
 
-type Props = { stepIndex: number; isNear: boolean; hasNoResponse: boolean };
+type Props = { meters: number; hasNoResponse: boolean };
 
-/** 推定距離と、家族が本人に近づいていく様子を表す線 */
-export function DistanceDisplay({ stepIndex, isNear, hasNoResponse }: Props) {
-  const progress = stepIndex / (DEMO_STEPS.length - 1);
-
+export function DistanceDisplay({ meters, hasNoResponse }: Props) {
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex items-center justify-between gap-3">
       <h1 aria-live="polite">
-        <Distance meters={DEMO_STEPS[stepIndex].distance} className={cn(isNear && "text-key-900")} />
+        <Distance meters={meters} />
       </h1>
-      {hasNoResponse ? (
-        <p role="alert" className="flex flex-1 items-center justify-end gap-2 whitespace-nowrap text-std-20B-150 text-sos-900 max-[359px]:gap-1 max-[359px]:text-std-18B-160">
+      {hasNoResponse && (
+        <p
+          role="alert"
+          className="flex items-center gap-2 whitespace-nowrap text-std-20B-150 text-sos-900 max-[359px]:gap-1 max-[359px]:text-std-18B-160"
+        >
           <PhoneOff className="size-7 shrink-0 max-[359px]:size-5" aria-hidden="true" />
           {copy.family.buzzerTimeout}
         </p>
-      ) : (
-        <div aria-hidden="true" className="relative h-12 flex-1">
-          <span className="absolute inset-x-6 top-1/2 h-2 -translate-y-1/2 rounded-full bg-key-900/15" />
-          <PersonIcon
-            person="senior"
-            size="sm"
-            className="absolute right-0"
-          />
-          {/* 最後まで進んでも、本人のアイコンに重ならず隣に並ぶ */}
-          <span
-            className="absolute transition-[left] duration-1000"
-            style={{ left: `calc((100% - 6rem) * ${progress})` }}
-          >
-            <PersonIcon person="family" size="sm" />
-          </span>
-        </div>
       )}
     </div>
   );

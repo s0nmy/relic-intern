@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ChevronLeft, Link2, LoaderCircle } from "lucide-react";
+import { ChevronLeft, LoaderCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { a11y } from "@/lib/copy";
@@ -8,14 +8,13 @@ import { cn } from "@/lib/utils";
 type Props = {
   isOnline: boolean;
   onlineLabel: string;
-  /** 接続状態の左に並べるボタン */
+  /** 右側に並べるボタン */
   children?: ReactNode;
   className?: string;
 };
 
-/** 両方の画面で使うヘッダー。左に戻る、右に接続状態（鎖：接続中、回転する輪：確認中）を置く */
+/** 両方の画面で使うヘッダー。つながっているのが普通なので、接続状態は途切れたときだけ見せる */
 export function PageHeader({ isOnline, onlineLabel, children, className }: Props) {
-  const ConnectionIcon = isOnline ? Link2 : LoaderCircle;
   return (
     <header className={cn("flex items-center gap-2", className)}>
       <Button asChild variant="icon" size="icon" className="mr-auto">
@@ -27,11 +26,10 @@ export function PageHeader({ isOnline, onlineLabel, children, className }: Props
       <span
         role="status"
         className={cn(
-          "grid size-12 place-items-center rounded-full border border-key-900/15 bg-white",
-          isOnline ? "text-key-900" : "text-key-900/60",
+          isOnline ? "sr-only" : "grid size-12 place-items-center rounded-full bg-white text-key-900",
         )}
       >
-        <ConnectionIcon className={cn("size-6", !isOnline && "animate-spin")} aria-hidden="true" />
+        {!isOnline && <LoaderCircle className="size-6 animate-spin" aria-hidden="true" />}
         <span className="sr-only">{isOnline ? onlineLabel : a11y.connecting}</span>
       </span>
     </header>

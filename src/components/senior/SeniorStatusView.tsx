@@ -28,12 +28,11 @@ export function SeniorStatusView({ state, isOnline, onSos, onCancel, onStopBuzze
       return (
         <>
           <StatusPanel
-            tone="sos"
             picture={<ReunionScene stage={state.isAcknowledged ? "delivered" : "sending"} />}
             spoken={state.isAcknowledged ? a11y.senior.delivered : a11y.senior.sending}
             text={state.isAcknowledged ? copy.senior.delivered : undefined}
           />
-          <ActionButton variant="outline" icon={Undo2} label={copy.senior.cancel} onClick={onCancel} />
+          <ActionButton variant="soft" className="bg-white" icon={Undo2} label={copy.senior.cancel} onClick={onCancel} />
         </>
       );
     case "searching": {
@@ -44,14 +43,13 @@ export function SeniorStatusView({ state, isOnline, onSos, onCancel, onStopBuzze
       return (
         <>
           <StatusPanel
-            tone="key"
             picture={isBuzzing ? <BuzzerRipple /> : <ApproachScene distance={distance} isOnline={isOnline} />}
             distance={isOnline ? distance : null}
             spoken={isBuzzing ? a11y.senior.buzzing : isOnline ? a11y.senior.searching : a11y.connecting}
             text={text}
           />
           {isBuzzing && (
-            <ActionButton variant="outline" icon={VolumeX} label={copy.buzzerStop} onClick={onStopBuzzer} />
+            <ActionButton variant="soft" className="bg-white" icon={VolumeX} label={copy.buzzerStop} onClick={onStopBuzzer} />
           )}
         </>
       );
@@ -59,7 +57,6 @@ export function SeniorStatusView({ state, isOnline, onSos, onCancel, onStopBuzze
     case "found":
       return (
         <StatusPanel
-          tone="key"
           picture={<ReunionScene stage="found" />}
           spoken={a11y.senior.found}
           text={copy.found}
@@ -71,7 +68,7 @@ export function SeniorStatusView({ state, isOnline, onSos, onCancel, onStopBuzze
 function BuzzerRipple() {
   return (
     <div aria-hidden="true" className="relative grid size-[min(224px,26vh)] place-items-center">
-      {[0, 0.5, 1].map((delay) => (
+      {[0, 0.75].map((delay) => (
         <span
           key={delay}
           className="absolute inset-0 animate-ripple rounded-full border-[12px] border-key-900/40"
