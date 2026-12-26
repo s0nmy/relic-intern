@@ -64,13 +64,16 @@
   }
 }
 
-/* 地図。タイルの色を抑えて、マーカーを目立たせる */
+/* 地図。タイルを白黒にして、マーカーを目立たせる */
 .leaflet-container {
   font-family: inherit;
   @apply bg-solid-gray-50;
 }
+.leaflet-container .leaflet-control-attribution a {
+  @apply text-solid-gray-800 underline;
+}
 .leaflet-tile-pane {
-  filter: saturate(0.35) contrast(0.85) brightness(1.08);
+  filter: grayscale(1) contrast(0.8) brightness(1.1);
 }
 
 /* 家族側のパネルが地図の下端に重なる分だけ、出典の表示を持ち上げる */

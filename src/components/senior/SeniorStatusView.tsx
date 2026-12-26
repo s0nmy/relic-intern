@@ -46,14 +46,14 @@ export function SeniorStatusView({ state, onSos, onCancel, onStopBuzzer }: Props
       }
       return (
         <>
-          <StatusPanel tone="approach" picture={<BuzzerRipple />} spoken={a11y.senior.buzzing} />
+          <StatusPanel tone="key" picture={<BuzzerRipple />} spoken={a11y.senior.buzzing} />
           <ActionButton variant="outline" icon={VolumeX} label={copy.buzzerStop} onClick={onStopBuzzer} />
         </>
       );
     case "found":
       return (
         <StatusPanel
-          tone="success"
+          tone="key"
           picture={<ReunionScene stage="found" />}
           spoken={a11y.senior.found}
           text={copy.found}
@@ -68,11 +68,11 @@ function BuzzerRipple() {
       {[0, 0.5, 1].map((delay) => (
         <span
           key={delay}
-          className="absolute inset-0 animate-ripple rounded-full border-[12px] border-approach-500"
+          className="absolute inset-0 animate-ripple rounded-full border-[12px] border-key-500"
           style={{ animationDelay: `${delay}s` }}
         />
       ))}
-      <span className="relative grid size-44 place-items-center rounded-full bg-approach-800 text-white">
+      <span className="relative grid size-44 place-items-center rounded-full bg-key-900 text-white">
         <Volume2 className="size-24" />
       </span>
     </div>

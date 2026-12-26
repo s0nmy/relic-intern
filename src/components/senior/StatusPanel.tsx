@@ -4,8 +4,6 @@ import { cn } from "@/lib/utils";
 const TONES = {
   key: "bg-key-50",
   sos: "bg-sos-50",
-  approach: "bg-approach-50",
-  success: "bg-success-50",
 };
 
 type Props = {

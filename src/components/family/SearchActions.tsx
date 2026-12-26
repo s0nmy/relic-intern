@@ -39,23 +39,22 @@ export function SearchActions(props: Props) {
         <div className="relative">
           <span
             aria-hidden="true"
-            className="absolute -inset-1.5 animate-pulse rounded-16 bg-approach-400"
+            className="absolute -inset-1.5 animate-pulse rounded-16 bg-key-300"
           />
           <ActionButton
             variant="outline"
             icon={VolumeX}
             label={copy.buzzerStop}
-            className="relative text-approach-900 hover:bg-approach-50 hover:text-approach-1000 active:bg-approach-100"
+            className="relative"
             onClick={props.onStopBuzzer}
           />
         </div>
       ) : (
         <ActionButton
-          variant={isNear ? "approach" : "default"}
           icon={isWaiting ? LoaderCircle : BellRing}
           isLoading={isWaiting}
           label={copy.family.buzzerStart}
-          className={cn(isNear && "ring-[6px] ring-approach-200")}
+          className={cn(isNear && "ring-[6px] ring-key-200")}
           onClick={props.onStartBuzzer}
         />
       )}

@@ -97,9 +97,9 @@ export function FamilyPage() {
           {status === "found" ? (
             <h1
               role="status"
-              className="row-span-2 flex items-center justify-center gap-3 rounded-12 bg-success-50 text-std-32B-150"
+              className="row-span-2 flex items-center justify-center gap-3 rounded-12 bg-key-50 text-std-32B-150"
             >
-              <CircleCheck className="size-12 fill-success-800 text-success-50" aria-hidden="true" />
+              <CircleCheck className="size-12 fill-key-900 text-key-50" aria-hidden="true" />
               {copy.found}
             </h1>
           ) : (

@@ -15,8 +15,6 @@ const buttonVariants = cva(
         default:
           "border-4 border-double border-transparent bg-key-900 text-white hover:bg-key-1000 active:bg-key-1200",
         sos: "border-4 border-double border-white bg-sos-900 text-white hover:bg-sos-1000 active:bg-sos-1200",
-        approach:
-          "border-4 border-double border-transparent bg-approach-800 text-white hover:bg-approach-900 active:bg-approach-1100",
         outline:
           "border-2 border-current bg-white text-key-900 hover:bg-key-50 hover:text-key-1000 active:bg-key-100 active:text-key-1200",
         icon: "border border-solid-gray-420 bg-white text-solid-gray-800 hover:bg-solid-gray-50 active:bg-solid-gray-100 disabled:border-solid-gray-200 disabled:text-solid-gray-300",

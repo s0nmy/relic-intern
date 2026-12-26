@@ -14,7 +14,7 @@ export function DistanceDisplay({ stepIndex, isNear, hasNoResponse }: Props) {
     <div className="flex items-center gap-5">
       <h1
         aria-live="polite"
-        className={cn("shrink-0 font-bold leading-none", isNear && "text-approach-900")}
+        className={cn("shrink-0 font-bold leading-none", isNear && "text-key-900")}
       >
         <span className="sr-only">{a11y.family.distance}</span>
         <span className="text-std-20B-150">約</span>
@@ -34,7 +34,7 @@ export function DistanceDisplay({ stepIndex, isNear, hasNoResponse }: Props) {
           <PersonIcon
             person="senior"
             size="sm"
-            className={cn("absolute right-0", isNear && "border-approach-800")}
+            className="absolute right-0"
           />
           {/* 最後まで進んでも、本人のアイコンに重ならず隣に並ぶ */}
           <span

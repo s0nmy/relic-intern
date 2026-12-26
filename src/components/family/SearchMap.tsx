@@ -9,13 +9,6 @@ import type { Location, SearchStatus } from "@/types/search";
 const IDLE_ZOOM = 16;
 const MOVE_MS = 1_000;
 
-const COLORS: Record<SearchStatus, string> = {
-  idle: "text-key-900",
-  sos: "text-sos-900",
-  searching: "text-key-900",
-  found: "text-success-800",
-};
-
 const glyph = (paths: string) =>
   `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 /** 本人はお守り、家族は人の形で見分ける */
@@ -54,10 +47,10 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
 
   const hasRipple = status === "sos" || isNear;
   const seniorIcon = useMemo(
-    () => createIcon("senior", isNear ? "text-approach-800" : COLORS[status], hasRipple),
-    [status, isNear, hasRipple],
+    () => createIcon("senior", status === "sos" ? "text-sos-900" : "text-key-900", hasRipple),
+    [status, hasRipple],
   );
-  const familyIcon = useMemo(() => createIcon("family", "text-family-900", false), []);
+  const familyIcon = useMemo(() => createIcon("family", "text-solid-gray-800", false), []);
 
   return (
     <div className="absolute inset-0 isolate">

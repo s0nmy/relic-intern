@@ -4,7 +4,7 @@ export function OmamoriMark({ className }: { className?: string }) {
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}>
       <path
         d="M32 18c-9-2-12-13-5-14 5-.6 5 7 5 14Zm0 0c9-2 12-13 5-14-5-.6-5 7-5 14Z"
-        className="stroke-approach-500"
+        className="stroke-key-900"
         strokeWidth="3"
         strokeLinejoin="round"
       />

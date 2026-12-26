@@ -16,7 +16,6 @@ export function DemoController({ canApproach, onApproach, onReset }: Props) {
       <Button
         variant="icon"
         size="icon"
-        className="text-family-900"
         aria-label={a11y.demo.approach}
         disabled={!canApproach}
         onClick={onApproach}

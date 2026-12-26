@@ -12,9 +12,9 @@ export function ReunionScene({ stage }: Props) {
   if (stage === "found") {
     return (
       <div aria-hidden="true" className="relative flex pt-16">
-        <Heart className="absolute left-1/2 top-0 size-16 -translate-x-1/2 animate-breathe fill-approach-500 text-approach-500" />
-        <PersonIcon person="family" className="border-success-600" />
-        <PersonIcon person="senior" className="-ml-5 border-success-600" />
+        <Heart className="absolute left-1/2 top-0 size-16 -translate-x-1/2 animate-breathe fill-key-900 text-key-900" />
+        <PersonIcon person="family" />
+        <PersonIcon person="senior" className="-ml-5" />
       </div>
     );
   }
@@ -29,7 +29,7 @@ export function ReunionScene({ stage }: Props) {
           className={cn(stage === "sending" && "border-solid-gray-420 text-solid-gray-420")}
         />
         {stage === "delivered" && (
-          <span className="absolute -right-2 -top-2 grid size-14 place-items-center rounded-full border-4 border-sos-50 bg-success-800 text-white">
+          <span className="absolute -right-2 -top-2 grid size-14 place-items-center rounded-full border-4 border-sos-50 bg-key-900 text-white">
             <Check className="size-8" strokeWidth={4} />
           </span>
         )}
@@ -40,7 +40,7 @@ export function ReunionScene({ stage }: Props) {
           isComing ? (
             <Footprints
               key={i}
-              className="size-8 rotate-180 animate-flow text-family-900"
+              className="size-8 rotate-180 animate-flow text-solid-gray-800"
               style={{ animationDelay: `${i * 0.4}s` }}
             />
           ) : (
