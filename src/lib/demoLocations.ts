@@ -11,15 +11,14 @@ export type DemoStep = {
   zoom: number;
   /** 誤差円の半径（m） */
   accuracy: number;
-  message: string;
 };
 
 export const DEMO_STEPS: readonly DemoStep[] = [
-  { distance: 500, latitudeOffset: 0.0045, zoom: 15, accuracy: 80, message: "捜索を開始しました" },
-  { distance: 200, latitudeOffset: 0.0018, zoom: 16, accuracy: 50, message: "目的地に近づいています" },
-  { distance: 50, latitudeOffset: 0.00045, zoom: 17, accuracy: 30, message: "周辺を確認しましょう" },
-  { distance: 20, latitudeOffset: 0.00018, zoom: 18, accuracy: 15, message: "近くにいます。音を頼りに探しましょう" },
-  { distance: 5, latitudeOffset: 0.000045, zoom: 19, accuracy: 10, message: "すぐそばにいます" },
+  { distance: 500, latitudeOffset: 0.0045, zoom: 15, accuracy: 80 },
+  { distance: 200, latitudeOffset: 0.0018, zoom: 16, accuracy: 50 },
+  { distance: 50, latitudeOffset: 0.00045, zoom: 17, accuracy: 30 },
+  { distance: 20, latitudeOffset: 0.00018, zoom: 18, accuracy: 15 },
+  { distance: 5, latitudeOffset: 0.000045, zoom: 19, accuracy: 10 },
 ];
 
 export function getSeniorLocation(updatedAt = new Date().toISOString()): Location {

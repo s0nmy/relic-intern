@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { BackLink } from "@/components/common/BackLink";
-import { ConnectionBadge } from "@/components/common/ConnectionBadge";
+import { PageHeader } from "@/components/common/PageHeader";
 import { AudioUnlockOverlay } from "@/components/senior/AudioUnlockOverlay";
 import { SeniorStatusView } from "@/components/senior/SeniorStatusView";
 import { useBuzzer } from "@/hooks/useBuzzer";
 import { useSearchState } from "@/hooks/useSearchState";
 import { useWakeLock } from "@/hooks/useWakeLock";
-import { copy } from "@/lib/copy";
+import { a11y } from "@/lib/copy";
 import { getSeniorLocation } from "@/lib/demoLocations";
 
 export function SeniorPage() {
@@ -55,17 +54,10 @@ export function SeniorPage() {
   }, [isUnlocked, state.isBuzzing, send]);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
-      <header>
-        <BackLink />
-      </header>
+    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
+      <PageHeader isOnline={isPeerOnline} onlineLabel={a11y.senior.connected} className="-mx-2" />
       {isUnlocked ? (
         <main className="flex flex-1 flex-col items-center text-center">
-          <ConnectionBadge
-            isOnline={isPeerOnline}
-            onlineLabel={copy.senior.connected}
-            className="px-4 py-2 text-xl"
-          />
           <SeniorStatusView
             state={state}
             onSos={() => send({ type: "sos_sent", payload: { seniorLocation: getSeniorLocation() } })}

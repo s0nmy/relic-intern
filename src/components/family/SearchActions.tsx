@@ -1,6 +1,6 @@
-import { BellRing, CircleCheck, Footprints, VolumeX } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { copy } from "@/lib/copy";
+import { BellRing, Check, LoaderCircle, Search, VolumeX } from "lucide-react";
+import { ActionButton } from "@/components/common/ActionButton";
+import { a11y, copy } from "@/lib/copy";
 import { cn } from "@/lib/utils";
 import type { SharedState } from "@/types/search";
 
@@ -22,57 +22,53 @@ export function SearchActions(props: Props) {
   if (state.status === "found") return null;
   if (state.status !== "searching") {
     return (
-      <Button
-        size="lg"
+      <ActionButton
         variant={state.status === "sos" ? "sos" : "default"}
-        className="w-full"
+        icon={Search}
+        label={copy.family.startSearch}
         onClick={props.onStartSearch}
-      >
-        <Footprints aria-hidden="true" />
-        {copy.family.startSearch}
-      </Button>
+      />
     );
   }
 
+  const isWaiting = buzzerRequest === "waiting";
+
   return (
-    <div className="space-y-2">
-      <div role="status" className="empty:hidden">
-        {state.isBuzzing && (
-          <p className="flex items-center justify-center gap-2 font-bold">
-            <BellRing className="size-5 animate-pulse" aria-hidden="true" />
-            {copy.family.buzzing}
-          </p>
-        )}
+    <div>
+      <div role="status">
+        {state.isBuzzing && <span className="sr-only">{a11y.family.buzzing}</span>}
+        {isWaiting && <span className="sr-only">{a11y.family.buzzerWaiting}</span>}
         {!state.isBuzzing && buzzerRequest === "timeout" && (
-          <p className="text-sm font-bold text-sos">{copy.family.buzzerTimeout}</p>
+          <p className="mb-2 text-center font-bold text-sos">{copy.family.buzzerTimeout}</p>
         )}
       </div>
-      <div className={cn("grid gap-2", isNear ? "grid-cols-1" : "grid-cols-2")}>
+      {/* 近距離では、ブザーのボタンを広げて強調する */}
+      <div className={cn("grid gap-3", isNear ? "grid-cols-[3fr_2fr]" : "grid-cols-2")}>
         {state.isBuzzing ? (
-          <Button
-            variant="outline"
-            size={isNear ? "lg" : "default"}
-            className="border-approach"
-            onClick={props.onStopBuzzer}
-          >
-            <VolumeX aria-hidden="true" />
-            {copy.family.buzzerStop}
-          </Button>
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-pulse rounded-xl shadow-[0_0_0_6px_rgb(var(--approach)/0.6)]"
+            />
+            <ActionButton
+              variant="outline"
+              icon={VolumeX}
+              label={copy.buzzerStop}
+              className="relative border-approach"
+              onClick={props.onStopBuzzer}
+            />
+          </div>
         ) : (
-          <Button
+          <ActionButton
             variant={isNear ? "approach" : "default"}
-            size={isNear ? "lg" : "default"}
-            className={cn(isNear && "text-2xl shadow-[0_0_0_6px_rgb(var(--approach)/0.25)]")}
+            icon={isWaiting ? LoaderCircle : BellRing}
+            isLoading={isWaiting}
+            label={copy.family.buzzerStart}
+            className={cn(isNear && "shadow-[0_0_0_6px_rgb(var(--approach)/0.25)]")}
             onClick={props.onStartBuzzer}
-          >
-            <BellRing aria-hidden="true" />
-            {buzzerRequest === "waiting" ? copy.family.buzzerWaiting : copy.family.buzzerStart}
-          </Button>
+          />
         )}
-        <Button variant="outline" className={cn(isNear && "mt-1")} onClick={props.onFound}>
-          <CircleCheck className="text-success" aria-hidden="true" />
-          {copy.family.markFound}
-        </Button>
+        <ActionButton variant="outline" icon={Check} label={copy.family.markFound} onClick={props.onFound} />
       </div>
     </div>
   );

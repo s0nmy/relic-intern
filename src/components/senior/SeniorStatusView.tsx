@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { BellRing, CircleCheck, Undo2 } from "lucide-react";
-import { OmamoriMark } from "@/components/common/OmamoriMark";
-import { Button } from "@/components/ui/button";
-import { copy } from "@/lib/copy";
+import { Undo2, Volume2, VolumeX } from "lucide-react";
+import { ActionButton } from "@/components/common/ActionButton";
+import { a11y, copy } from "@/lib/copy";
 import type { SharedState } from "@/types/search";
-import { BuzzerRipple } from "./BuzzerRipple";
+import { ReunionScene } from "./ReunionScene";
 import { SOSButton } from "./SOSButton";
 
 type Props = {
@@ -15,76 +14,71 @@ type Props = {
 };
 
 export function SeniorStatusView({ state, onSos, onCancel, onStopBuzzer }: Props) {
-  if (state.status === "searching" && state.isBuzzing) return <BuzzerRipple onStop={onStopBuzzer} />;
-
   switch (state.status) {
     case "idle":
       return (
-        <>
-          <h1 className="flex flex-1 items-center text-[32px] font-bold leading-snug">{copy.senior.idle}</h1>
-          <div className="pb-10 pt-4">
-            <SOSButton onPress={onSos} />
-          </div>
-        </>
+        <div className="flex flex-1 items-end pb-[12vh]">
+          <SOSButton onPress={onSos} />
+        </div>
       );
     case "sos":
       return (
         <>
-          <Message
-            icon={
-              <span className="grid size-40 place-items-center rounded-full bg-sos text-white">
-                <BellRing className="size-20" aria-hidden="true" />
-              </span>
-            }
-            title={copy.senior.sosTitle}
-          >
-            {state.isAcknowledged ? (
-              <span className="inline-flex items-center gap-2 text-2xl font-bold text-primary">
-                <CircleCheck className="size-8 shrink-0" aria-hidden="true" />
-                {copy.senior.sosDelivered}
-              </span>
-            ) : (
-              copy.senior.sosSending
-            )}
-          </Message>
-          <Button variant="outline" size="lg" className="min-h-20 w-full px-3 text-2xl" onClick={onCancel}>
-            <Undo2 aria-hidden="true" />
-            {copy.senior.sosCancel}
-          </Button>
+          <Status
+            picture={<ReunionScene stage={state.isAcknowledged ? "delivered" : "sending"} />}
+            spoken={state.isAcknowledged ? a11y.senior.delivered : a11y.senior.sending}
+            text={state.isAcknowledged ? copy.senior.delivered : undefined}
+          />
+          <ActionButton variant="outline" icon={Undo2} label={copy.senior.cancel} onClick={onCancel} />
         </>
       );
     case "searching":
+      if (!state.isBuzzing) {
+        return (
+          <Status
+            picture={<ReunionScene stage="searching" />}
+            spoken={a11y.senior.searching}
+            text={copy.senior.searching}
+          />
+        );
+      }
       return (
-        <Message
-          icon={
-            <span className="relative grid size-56 place-items-center">
-              <span className="absolute inset-0 animate-glow rounded-full bg-primary/15" />
-              <OmamoriMark className="relative size-32" />
-            </span>
-          }
-          title={copy.senior.searchingTitle}
-        >
-          {copy.senior.searchingNote}
-        </Message>
+        <>
+          <Status picture={<BuzzerRipple />} spoken={a11y.senior.buzzing} />
+          <ActionButton variant="outline" icon={VolumeX} label={copy.buzzerStop} onClick={onStopBuzzer} />
+        </>
       );
     case "found":
-      return (
-        <Message
-          icon={<CircleCheck className="size-40 text-success" strokeWidth={1.75} aria-hidden="true" />}
-          title={copy.senior.found}
-        >
-          {copy.senior.foundNote}
-        </Message>
-      );
+      return <Status picture={<ReunionScene stage="found" />} spoken={a11y.senior.found} text={copy.found} />;
   }
 }
 
-function Message({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+/** spoken は読み上げだけに使い、画面には text だけを表示する */
+function Status({ picture, spoken, text }: { picture: ReactNode; spoken: string; text?: string }) {
   return (
-    <div role="status" className="flex flex-1 flex-col items-center justify-center gap-6">
-      {icon}
-      <h1 className="text-[32px] font-bold leading-snug">{title}</h1>
-      <p className="text-xl leading-relaxed">{children}</p>
+    <div role="status" className="flex flex-1 flex-col items-center justify-center gap-10">
+      {picture}
+      <h1 className="text-4xl font-bold">
+        <span className="sr-only">{spoken}</span>
+        {text}
+      </h1>
+    </div>
+  );
+}
+
+function BuzzerRipple() {
+  return (
+    <div aria-hidden="true" className="relative grid size-48 place-items-center">
+      {[0, 0.5, 1].map((delay) => (
+        <span
+          key={delay}
+          className="absolute inset-0 animate-ripple rounded-full border-[10px] border-approach"
+          style={{ animationDelay: `${delay}s` }}
+        />
+      ))}
+      <span className="relative grid size-36 place-items-center rounded-full bg-approach">
+        <Volume2 className="size-20" />
+      </span>
     </div>
   );
 }

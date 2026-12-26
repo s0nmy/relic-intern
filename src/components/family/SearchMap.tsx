@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { divIcon, type LatLngTuple } from "leaflet";
+import { CloudOff } from "lucide-react";
 import { Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
-import { copy } from "@/lib/copy";
+import { a11y } from "@/lib/copy";
 import type { DemoStep } from "@/lib/demoLocations";
 import type { Location, SearchStatus } from "@/types/search";
 
@@ -15,16 +16,22 @@ const COLORS: Record<SearchStatus, string> = {
   found: "--success",
 };
 
-const icon = (paths: string) =>
-  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-const PERSON = icon('<circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>');
+const glyph = (paths: string) =>
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+/** 本人はお守り、家族は人の形で見分ける */
+const GLYPHS = {
+  senior: glyph(
+    '<path d="M12 7C8.5 6.5 8 2.5 10.5 2.5 12 2.5 12 5 12 7Zm0 0c3.5-.5 4-4.5 1.5-4.5C12 2.5 12 5 12 7ZM8 7h8l3 3.5V21H5V10.5L8 7Z"/><circle cx="12" cy="14.5" r="1.5" fill="currentColor"/>',
+  ),
+  family: glyph('<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>'),
+};
 const RIPPLES = '<span class="map-marker__ripple"></span>'.repeat(2);
 
-function createIcon(role: "senior" | "family", color: string, label: string, hasRipple: boolean) {
+function createIcon(role: "senior" | "family", color: string, hasRipple: boolean) {
   return divIcon({
     className: "",
     iconSize: [0, 0],
-    html: `<div class="map-marker map-marker--${role}" style="--marker: var(${color})">${hasRipple ? RIPPLES : ""}<span class="map-marker__body">${PERSON}</span><span class="map-marker__label">${label}</span></div>`,
+    html: `<div class="map-marker map-marker--${role}" style="--marker: var(${color})">${hasRipple ? RIPPLES : ""}<span class="map-marker__body">${GLYPHS[role]}</span></div>`,
   });
 }
 
@@ -47,10 +54,10 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
 
   const hasRipple = status === "sos" || isNear;
   const seniorIcon = useMemo(
-    () => createIcon("senior", isNear ? "--approach" : COLORS[status], copy.family.seniorLabel, hasRipple),
+    () => createIcon("senior", isNear ? "--approach" : COLORS[status], hasRipple),
     [status, isNear, hasRipple],
   );
-  const familyIcon = useMemo(() => createIcon("family", "--family", copy.family.familyLabel, false), []);
+  const familyIcon = useMemo(() => createIcon("family", "--family", false), []);
 
   return (
     <div className="absolute inset-0 isolate">
@@ -83,9 +90,10 @@ export function SearchMap({ status, seniorLocation, step, isNear }: Props) {
         )}
       </MapContainer>
       {hasTileError && (
-        <p className="absolute bottom-7 left-3 z-[1000] rounded-lg bg-card px-3 py-1.5 text-xs font-bold shadow">
-          {copy.family.tileError}
-        </p>
+        <span className="absolute bottom-7 right-3 z-[1000] grid size-11 place-items-center rounded-full bg-card shadow">
+          <CloudOff className="size-5" aria-hidden="true" />
+          <span className="sr-only">{a11y.family.tileError}</span>
+        </span>
       )}
     </div>
   );

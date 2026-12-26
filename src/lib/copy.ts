@@ -2,68 +2,57 @@ import { SENIOR_NAME } from "./constants";
 
 const senior = `${SENIOR_NAME}さん`;
 
-/** 画面の文言。画面に直接書かず、ここにまとめる */
+/**
+ * 画面に表示する文字。絵で伝わるものは文字にせず、ここには最小限の一言だけを置く。
+ * 絵だけの要素の説明は a11y にまとめる
+ */
 export const copy = {
-  common: {
-    appName: "おまもりブザー",
-    back: "戻る",
-    connecting: "接続を確認中…",
+  appName: "おまもりブザー",
+  /** 両方の画面で使う */
+  buzzerStop: "止める",
+  found: "会えました",
+  home: { senior: "本人", family: "家族" },
+  senior: {
+    unlock: "はじめる",
+    unlockFailed: "もう一度",
+    sos: "SOS",
+    delivered: "届きました",
+    cancel: "取り消す",
+    searching: "向かっています",
   },
-  home: {
-    catch: "声が出せなくても、音で見つけられる",
-    senior: "見守られる方",
-    seniorNote: "SOSを送る・音を鳴らす",
-    family: "見守るご家族",
-    familyNote: "位置を確認する・探しに行く",
-    demoNote: "デモ用の画面です。2つのタブで、それぞれの画面を開いてお試しください。",
+  family: {
+    sos: `${senior} SOS`,
+    startSearch: "探す",
+    buzzerStart: "鳴らす",
+    buzzerTimeout: "応答なし",
+    markFound: "発見",
+    emergency: "緊急時は 119・110",
   },
+  demo: { badge: "デモ" },
+} as const;
+
+/** 読み上げ用の説明（画面には表示しない） */
+export const a11y = {
+  back: "戻る",
+  connecting: "接続を確認中",
   senior: {
     connected: "ご家族とつながっています",
-    unlockTitle: "音が鳴るようにします",
-    unlockNote: "下のボタンを押すと、おまもりブザーが使えるようになります",
-    unlockButton: "はじめる",
-    unlockFailed: "音の準備ができませんでした。もう一度押してください",
-    idle: "困ったときはここを押してください",
-    sosButton: "SOS",
-    sosButtonNote: "たすけて",
-    sosTitle: "助けを求めています",
-    sosSending: "ご家族に知らせています…",
-    sosDelivered: "ご家族に届きました",
-    sosCancel: "まちがえた（取り消す）",
-    searchingTitle: "ご家族が迎えに向かっています",
-    searchingNote: "その場で、安心してお待ちください",
+    unlock: "音が鳴るようにします",
+    sending: "助けを求めています。ご家族に知らせています",
+    delivered: "助けを求めています。ご家族に",
+    searching: "ご家族が迎えに",
     buzzing: "音でご家族に場所を知らせています",
-    buzzerStop: "音を止める",
-    found: "ご家族と会えました",
-    foundNote: "もう大丈夫です",
+    found: "ご家族と",
   },
   family: {
     connected: `${senior}とつながっています`,
-    seniorLabel: senior,
-    familyLabel: "あなた",
-    idle: `${senior}の見守り中`,
+    map: "地図",
     updatedAt: "最終更新",
-    sos: `${senior}からSOSが届きました`,
-    sosNote: "地図で場所を確認して、迎えに行きましょう",
-    startSearch: "捜索を開始する",
-    distance: "推定距離",
-    distanceNote: "位置には誤差があります（円の範囲が目安）",
-    buzzerStart: "ブザーを鳴らす",
-    buzzerWaiting: "呼び出しています…",
-    buzzerStop: "ブザーを止める",
-    buzzing: "ブザーが鳴っています",
-    buzzerTimeout: `${senior}の端末から応答がありません。もう一度お試しください`,
-    markFound: "発見しました",
-    found: "無事に見つかりました",
-    foundNote: "まもなく見守り画面に戻ります",
     enableSound: "通知音をオンにする",
+    distance: "推定距離",
+    buzzing: "ブザーが鳴っています",
+    buzzerWaiting: "ブザーを呼び出しています",
     tileError: "地図の画像を読み込めません",
-    disclaimer: "本アプリは緊急通報の代わりにはなりません。緊急時は119番・110番へ",
   },
-  demo: {
-    badge: "デモ用",
-    title: "移動のシミュレーション",
-    approach: "近づく",
-    reset: "リセット",
-  },
+  demo: { approach: "デモ用：近づく", reset: "デモ用：リセット" },
 } as const;

@@ -12,15 +12,14 @@ const buttonVariants = cva(
         sos: "bg-sos text-white hover:bg-sos/90",
         approach: "bg-approach text-foreground hover:bg-approach/90",
         outline: "border-2 bg-card text-foreground hover:bg-muted",
-        ghost: "text-muted-foreground hover:bg-muted",
+        floating: "bg-card text-muted-foreground shadow hover:bg-muted",
       },
       size: {
-        sm: "h-11 px-4 text-sm [&_svg]:size-4",
-        default: "min-h-14 px-4 py-2 text-base [&_svg]:size-5",
-        lg: "min-h-[72px] px-6 py-3 text-xl [&_svg]:size-7",
+        icon: "size-11 rounded-full [&_svg]:size-6",
+        lg: "min-h-20 px-3 text-[26px] [&_svg]:size-8",
       },
     },
-    defaultVariants: { variant: "default", size: "default" },
+    defaultVariants: { variant: "default", size: "lg" },
   },
 );
 

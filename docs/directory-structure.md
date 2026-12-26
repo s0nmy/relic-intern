@@ -25,19 +25,18 @@ relic-intern/
 │   ├── components/
 │   │   ├── ui/                   # shadcn/ui（手動で配置）
 │   │   │   ├── button.tsx
-│   │   │   ├── card.tsx
-│   │   │   ├── badge.tsx
-│   │   │   └── alert.tsx
+│   │   │   └── card.tsx
 │   │   ├── common/               # 両方の画面で使う部品
 │   │   │   ├── OmamoriMark.tsx       # お守りのマーク
-│   │   │   ├── ConnectionBadge.tsx   # 接続状態の表示
-│   │   │   ├── BackLink.tsx          # 「← 戻る」
+│   │   │   ├── PageHeader.tsx        # 「戻る」と接続状態
+│   │   │   ├── ActionButton.tsx      # 「アイコン＋一言」の操作ボタン
+│   │   │   ├── PersonIcon.tsx        # 本人（お守り）と家族のアイコン
 │   │   │   └── Disclaimer.tsx        # 免責表示
 │   │   ├── senior/
 │   │   │   ├── AudioUnlockOverlay.tsx  # 「はじめる」オーバーレイ（音声の有効化とWake Lock）
 │   │   │   ├── SOSButton.tsx
-│   │   │   ├── SeniorStatusView.tsx    # 状態ごとのメッセージとイラスト
-│   │   │   └── BuzzerRipple.tsx        # 鳴動中の波紋と「音を止める」
+│   │   │   ├── ReunionScene.tsx        # 本人と家族の間で起きていることを表す絵
+│   │   │   └── SeniorStatusView.tsx    # 状態ごとの表示
 │   │   └── family/
 │   │       ├── SearchMap.tsx           # 地図、マーカー、誤差円、flyTo
 │   │       ├── SosBanner.tsx
@@ -98,7 +97,7 @@ pages → components → hooks → lib → types
 | 元 | この構成 | 変更の理由 |
 | --- | --- | --- |
 | `components/SOSButton.tsx` など | `components/senior/`、`components/family/` に分けた | どちらの画面の部品かを明確にするため |
-| `components/SearchStatus.tsx` | `senior/SeniorStatusView.tsx` と `family/SosBanner.tsx`、`family/DistanceDisplay.tsx` に分けた | 画面ごとに表示内容が大きく違うため |
+| `components/SearchStatus.tsx` | `senior/SeniorStatusView.tsx` と `family/DistanceDisplay.tsx` に分けた | 画面ごとに表示内容が大きく違うため |
 | `BuzzerButton.tsx` | `family/SearchActions.tsx` に含めた | 家族側の操作ボタンをまとめるため |
 | `lib/supabase.ts` | `lib/channel/` を追加した | Supabaseに切り替えられるようにするため |
 | なし | `searchReducer.ts`、`useSearchState.ts`、`copy.ts`、`constants.ts` を追加した | 状態遷移と文言を一か所で管理するため |

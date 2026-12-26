@@ -11,7 +11,7 @@ Boltの標準テンプレート（Vite + React + TypeScript）にそのまま乗
 | TypeScript | 5系 | 型定義 | strict |
 | react-router-dom | 6系 | ルーティング | **HashRouter**（D21） |
 | Tailwind CSS | **3系** | スタイリング | v4はshadcn/uiの手順が変わるため避ける |
-| shadcn/ui | – | UIコンポーネント | **CLIは使わず**、Button・Card・Badge・Alertのソースを `src/components/ui/` に直接置く。依存は `class-variance-authority`、`clsx`、`tailwind-merge`、`@radix-ui/react-slot` |
+| shadcn/ui | – | UIコンポーネント | **CLIは使わず**、Button・Cardのソースを `src/components/ui/` に直接置く。依存は `class-variance-authority`、`clsx`、`tailwind-merge`、`@radix-ui/react-slot` |
 | Leaflet / react-leaflet | **1.9 / 4系** | 地図 | react-leaflet v5はReact 19が必要なので使わない |
 | OpenStreetMap | – | 地図タイル | 帰属表示（attribution）を必ず出す |
 | Web Audio API | – | ブザー音 | OscillatorNodeで音を作るので、音声ファイルは不要 |
